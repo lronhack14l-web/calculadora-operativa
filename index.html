@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0D12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Operativa">
+<meta name="application-name" content="Operativa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3CradialGradient id=%22bgV%22 cx=%2250%25%22 cy=%2242%25%22 r=%2270%25%22%3E%3Cstop offset=%220%22 stop-color=%22%231A2130%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0E11%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22auV%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBE7A1%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23E2B54E%22/%3E%3Cstop offset=%22.62%22 stop-color=%22%23A97A25%22/%3E%3Cstop offset=%221%22 stop-color=%22%23F0CF75%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22grV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233FE0A0%22/%3E%3Cstop offset=%221%22 stop-color=%22%230FA06A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22inV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23151B26%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0F15%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 fill=%22url(%23bgV)%22/%3E%3Cg transform=%22translate(256 258) scale(1.0) translate(-256 -258)%22%3E%3Cpath d=%22M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z%22 fill=%22url(%23auV)%22/%3E%3Cpath d=%22M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z%22 fill=%22url(%23inV)%22/%3E%3Cpolyline points=%22178,296 224,250 260,276 328,200%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%22290,196 332,196 332,238%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cline x1=%22198%22 y1=%22346%22 x2=%22314%22 y2=%22346%22 stroke=%22%23F6465D%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-dasharray=%2224 16%22/%3E%3C/g%3E%3C/svg%3E">
+<title>Calculadora de Operativa v1.0 [RonHack14]®</title>
+<style>
+:root{--bg:#06080B;--panel:#0E1218;--panel2:#151B24;--lcd:#0A0E14;--line:#1F2731;--line2:#2A3340;--text:#E7ECF2;--muted:#8792A2;--dim:#5D6878;--acc:#8B7BFF;--acc-soft:#B3A8FF;--acc-bg:rgba(139,123,255,.14);--acc-bd:rgba(139,123,255,.5);--pos:#22C38A;--pos-bg:rgba(34,195,138,.12);--pos-bd:rgba(34,195,138,.45);--warn:#F3A632;--warn-bg:rgba(243,166,50,.12);--warn-bd:rgba(243,166,50,.45);--neg:#F2495C;--neg-bg:rgba(242,73,92,.11);--neg-bd:rgba(242,73,92,.45);--liq:#FF8A1F;--liq-bg:rgba(255,138,31,.16);--liq-bd:rgba(255,138,31,.55);--font:"Inter","SF Pro Display","Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font:14px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+b{font-weight:650}
+sup{font-size:.62em;margin-left:1px}
+[hidden]{display:none!important}
+.num,input{font-variant-numeric:tabular-nums}
+.calc{max-width:440px;margin:24px auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.logo{width:32px;height:32px;border-radius:9px;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--line2)}
+.logo svg{display:block}
+.tt{min-width:0;flex:1;margin-left:2px}
+.tt b{display:block;font-size:15px;font-weight:700;line-height:1.2}
+.saldo{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.eye{border:0;background:none;color:var(--muted);display:grid;place-items:center;width:22px;height:20px;border-radius:6px;flex:none}
+.eye:hover{color:var(--text);background:var(--panel2)}
+.ib{width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center;color:var(--muted);flex:none}
+.ib:hover,.ib.on{color:var(--text);border-color:var(--acc-bd);background:var(--acc-bg)}
+.firma{font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--acc-soft);border:1px solid var(--acc-bd);background:var(--acc-bg);padding:5px 8px;border-radius:999px;white-space:nowrap;flex:none}
+.firma:hover{background:rgba(139,123,255,.24)}
+.sec{padding:13px 14px;border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.sh>span:first-child{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sh .mut{font-size:11.5px;color:var(--dim)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ing{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:8px}
+.f>label .od{font-weight:400;color:var(--dim);margin-left:4px}
+.rbox{display:flex;align-items:center;height:40px;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;min-width:0}
+.rbox:focus-within{border-color:var(--acc)}
+.rbox.bad{border-color:var(--neg)}
+.rbox input{flex:1;min-width:0;width:100%;height:100%;background:none;border:0;outline:none;font-size:16px;padding:0 10px}
+.rbox .sepr{flex:none;color:var(--dim);font-size:13px;padding:0 2px;border-left:1px solid var(--line2);border-right:1px solid var(--line2);height:22px;display:grid;place-items:center;width:26px}
+.lsl{color:#F7A0AA!important;display:flex;align-items:center;gap:5px}
+.lsl i{width:7px;height:7px;border-radius:50%;background:var(--neg);display:inline-block}
+.inp.slbox{background:var(--neg-bg);border-color:var(--neg-bd)}
+.inp.slbox:focus-within{border-color:var(--neg)}
+.inp.slbox input::placeholder{color:#B06B74}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;height:32px;border:0;background:none;border-radius:7px;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--acc-bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--acc-bd)}
+.seg button.on.long{background:var(--pos-bg);color:var(--pos);box-shadow:inset 0 0 0 1px var(--pos-bd)}
+.seg button.on.short{background:var(--neg-bg);color:var(--neg);box-shadow:inset 0 0 0 1px var(--neg-bd)}
+.pcts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.pcts .vacia a{color:var(--acc-soft);cursor:pointer;text-decoration:underline}
+.addp{display:flex;gap:6px;align-items:center}
+.pcts .lbl{font-size:12px;color:var(--muted);margin-right:2px;white-space:nowrap}
+.chip{height:34px;min-width:46px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);font-size:13.5px;font-weight:600;color:var(--muted)}
+.chip.on{border-color:var(--acc-bd);background:var(--acc-bg);color:var(--text)}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f>label{font-size:12px;color:var(--muted);white-space:nowrap}
+.inp{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;height:40px;padding:0 10px;min-width:0}
+.inp:focus-within{border-color:var(--acc)}
+.inp.bad{border-color:var(--neg)}
+.inp input{flex:1;min-width:0;width:100%;background:none;border:0;outline:none;font-size:16px}
+.inp .u{font-size:12px;color:var(--dim);margin-left:4px}
+.inp .mask{flex:1;font-size:16px;letter-spacing:.15em;color:var(--muted)}
+.inp .eye{margin-left:6px}
+.inp.sm{height:34px;width:78px;flex:none}
+.inp.sm input{font-size:14px}
+.inp.sm.on{border-color:var(--acc-bd);background:var(--acc-bg)}
+input::placeholder{color:var(--dim)}
+.err{font-size:12.5px;color:var(--neg);margin-top:8px}
+.err:empty{display:none}
+.disp{background:var(--lcd);padding:12px 14px;border-bottom:1px solid var(--line)}
+.dt{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.dm{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:4px}
+.dl b{font-size:44px;line-height:1;font-weight:750;letter-spacing:-.03em}
+.dl b small{font-size:24px;color:var(--muted);font-weight:650;margin-right:1px}
+.dl .badge{margin-top:7px}
+.dp{text-align:right}
+.dp b{display:block;font-size:27px;line-height:1.05;font-weight:750;color:var(--neg);letter-spacing:-.02em}
+.dp span{font-size:12px;color:#F7A0AA}
+.dp.vacio b,.dp.vacio span{color:var(--dim)}
+.pos{margin-top:12px;border:1px solid var(--line2);border-radius:12px;background:var(--panel)}
+.pos-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tag{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--panel2);color:var(--muted)}
+.tag.long{background:var(--pos-bg);color:var(--pos)}
+.tag.short{background:var(--neg-bg);color:var(--neg)}
+.pos-h .sym{font-size:13px;font-weight:700;color:var(--text);margin-right:2px}
+.pos-h .est{margin-left:auto;font-size:11px;color:var(--dim)}
+.pos-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+.pos-g>div{padding:6px 8px;border-radius:8px}
+.pos-g small{display:block;font-size:11px;color:var(--dim);margin-bottom:1px}
+.pos-g b{font-size:15px;font-weight:650}
+.pos-g .liq{background:var(--liq-bg);box-shadow:inset 0 0 0 1px var(--liq-bd)}
+.pos-g .liq small{color:#FFB066}
+.pos-g .liq b{color:var(--liq)}
+.dmsg{margin-top:10px;font-size:12.5px;line-height:1.45;padding:9px 10px;border-radius:9px}
+.dmsg.ok{background:var(--pos-bg);color:var(--pos)}
+.dmsg.warn{background:var(--warn-bg);color:var(--warn)}
+.dmsg.bad{background:var(--neg-bg);color:var(--neg)}
+.dmsg.info{background:var(--panel2);color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.b-best{background:var(--acc-bg);color:var(--acc-soft);box-shadow:inset 0 0 0 1px var(--acc-bd)}
+.b-ok{background:var(--pos-bg);color:var(--pos)}
+.b-tight,.b-out{background:var(--warn-bg);color:var(--warn)}
+.b-bad{background:var(--neg-bg);color:var(--neg)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lt{border:1px solid var(--line2);background:var(--panel2);border-radius:11px;padding:8px 6px 7px;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}
+.lt b{font-size:18px;font-weight:750;line-height:1.1}
+.lt .s{font-size:11px;font-weight:700;white-space:nowrap}
+.lt .l{font-size:12px;font-weight:650;color:var(--neg);white-space:nowrap}
+.lt.best .s{color:var(--acc-soft)}.lt.ok .s{color:var(--pos)}.lt.tight .s,.lt.out .s{color:var(--warn)}.lt.bad .s{color:var(--neg)}
+.lt.bad b{color:var(--dim)}
+.lt.out{border-style:dashed}
+.lt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:var(--acc-bg)}
+.lt.sel.bad{border-color:var(--neg);box-shadow:0 0 0 1px var(--neg) inset;background:var(--neg-bg)}
+.lt.sel.tight,.lt.sel.out{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn) inset;background:var(--warn-bg)}
+.lt.sel.ok{border-color:var(--pos);box-shadow:0 0 0 1px var(--pos) inset;background:var(--pos-bg)}
+.pill{font-size:11.5px;font-weight:650;color:var(--acc-soft);background:var(--acc-bg);border:1px solid var(--acc-bd);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.er{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.er:last-of-type{border-bottom:0}
+.en{width:26px;height:26px;border-radius:8px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+.ed b{font-size:14px;font-weight:600;margin-right:6px}
+.ed span{font-size:12px;color:var(--dim);white-space:nowrap}
+.ea{font-size:18px;font-weight:750;text-align:right;white-space:nowrap}
+.ea small{font-size:11.5px;color:var(--dim);font-weight:500;margin-left:3px}
+.ea.na{color:var(--dim);font-size:15px}
+.cp{cursor:pointer;border-radius:8px;padding:3px 6px;margin:-3px -6px}
+.cp:hover{background:var(--acc-bg)}
+.tot{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;margin-top:6px;padding:9px 0 0;border-top:1px solid var(--line2)}
+.tot .ed b{color:var(--muted)}
+.nota{font-size:11.5px;color:var(--dim);margin-top:9px;line-height:1.45}
+.reglas{font-size:13px;color:var(--muted);line-height:1.5}
+.reglas .rt{color:var(--text);font-weight:700;font-size:13.5px;margin-bottom:6px}
+.reglas .rl{padding:2px 0}
+.reglas .rl b{color:var(--text)}
+.reglas .rs{margin-top:8px;margin-bottom:2px}
+.reglas .tf{display:inline-block;width:30px;color:var(--acc-soft);font-weight:700}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wsum{margin-top:9px;font-size:12.5px;font-weight:650}
+.wsum.ok{color:var(--pos)}.wsum.bad{color:var(--neg)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:32px;height:30px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);font-size:17px;font-weight:600;color:var(--text)}
+.step b{min-width:22px;text-align:center;font-size:16px}
+.mis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.mi{display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 4px 0 11px;border-radius:9px;border:1px solid var(--acc-bd);background:var(--acc-bg);font-size:14px;font-weight:650}
+.mi button{width:24px;height:24px;border:0;border-radius:6px;background:none;color:var(--acc-soft);display:grid;place-items:center}
+.mi button:hover{background:rgba(139,123,255,.25);color:var(--text)}
+.vacia{font-size:12.5px;color:var(--warn)}
+.selw{position:relative}
+.selw select{appearance:none;-webkit-appearance:none;width:100%;height:40px;border-radius:9px;border:1px dashed var(--line2);background:var(--panel2);padding:0 36px 0 12px;font-size:14px;color:var(--muted);outline:none}
+.selw select:focus{border-color:var(--acc);border-style:solid}
+.selw::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.btn{height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);font-size:13px;font-weight:600;color:var(--muted)}
+.btn:hover{color:var(--text)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0B0E14}
+.hint{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.45}
+.ajf{display:flex;flex-direction:column;gap:12px}
+.ajf .seg button{font-size:12.5px}
+details summary{cursor:pointer;font-size:12.5px;color:var(--muted);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"› ";font-size:15px}
+details[open] summary::before{content:"⌄ "}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btns{display:flex;justify-content:space-between;gap:8px}
+.gp{display:flex;gap:11px;padding:9px 0}
+.gp .n{width:26px;height:26px;border-radius:8px;background:var(--acc);color:#0B0E14;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.gp b{display:block;font-size:14px;margin-bottom:2px}
+.gp p{font-size:13px;color:var(--muted);line-height:1.5}
+.gp p strong{color:var(--text);font-weight:600}
+.gl{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;font-size:13px;color:var(--muted);line-height:1.45}
+.gl .k{justify-self:start}
+.gl .kv{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--panel2);color:var(--text);white-space:nowrap}
+.gl .kv.liq{background:var(--liq-bg);color:var(--liq);box-shadow:inset 0 0 0 1px var(--liq-bd)}
+.gt{font-size:13px;color:var(--muted);line-height:1.55}
+.gt li{margin:0 0 5px 18px}
+.gt strong{color:var(--text);font-weight:600}
+.ft{padding:12px 14px 14px;text-align:center}
+.ft .fl{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;color:var(--muted)}
+.ft .fn{border:0;background:none;color:var(--acc-soft);font-weight:700;font-size:12.5px;padding:2px 4px;border-radius:6px}
+.ft .fn:hover{background:var(--acc-bg)}
+.ft small{display:block;font-size:11px;color:var(--dim);margin-top:3px}
+.ov{position:fixed;inset:0;background:rgba(3,5,8,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-bottom:0;border-radius:20px 20px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom))}
+.grab{width:42px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 14px}
+.sheet h3{font-size:22px;font-weight:750;margin-bottom:10px}
+.sheet .stx{font-size:14px;color:var(--muted);line-height:1.6}
+.sheet .stx b{color:var(--text)}
+.sheet .snota{font-size:12.5px;color:var(--dim);margin-top:12px;line-height:1.5}
+.links{margin-top:14px;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.links a{display:flex;align-items:center;gap:12px;padding:11px 12px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--line)}
+.links a:last-child{border-bottom:0}
+.links a:hover{background:var(--panel2)}
+.links .ic{width:38px;height:38px;border-radius:10px;background:var(--acc-bg);color:var(--acc-soft);display:grid;place-items:center;flex:none}
+.links .tx{flex:1;min-width:0}
+.links .tx b{display:block;font-size:14.5px}
+.links .tx small{font-size:12.5px;color:var(--muted)}
+.links .ch{color:var(--dim)}
+.sheet .btn{width:100%;margin-top:14px;height:40px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;background:#1E2530;border:1px solid var(--line2);padding:9px 14px;border-radius:10px;font-size:13px;transition:all .18s;pointer-events:none;z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:481px){.ov{align-items:center}.sheet{border-radius:20px;border-bottom:1px solid var(--line2);max-height:86vh}}
+@media (max-width:480px){
+html,body{background:var(--panel)}
+.calc{margin:0;border:0;border-radius:0;box-shadow:none;max-width:none;min-height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+}
+</style>
+</head>
+<body>
+<div class="calc">
+<header class="hd">
+<div class="logo"><svg width="32" height="32" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgH" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><rect width="512" height="512" fill="url(#bgH)"/><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auH)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inH)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grH)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grH)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg></div>
+<div class="tt"><b id="hT">Operativa</b><div class="saldo" id="hSaldo"><span id="hS"></span><button class="eye" data-eye aria-label="Mostrar u ocultar el saldo"></button></div><div class="saldo" id="hSub" hidden></div></div>
+<button class="ib" id="bVent" title="Abrir como calculadora en ventana chica" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M10 3h11v11"/><path d="M21 3l-8 8"/></svg></button>
+<button class="ib" id="bGuia" title="Guía de uso"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4.1"/><path d="M12 17.6h.01"/></svg></button>
+<button class="ib" id="bAj" title="Ajustes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<button class="firma" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button>
+</header>
+
+<div id="vCalc">
+<section class="sec">
+<div class="r2">
+<div class="seg" id="activo"><button data-v="BTC">BTC</button><button data-v="ALT">Altcoin</button></div>
+<div class="seg" id="dir"><button data-v="LONG" class="long">Long</button><button data-v="SHORT" class="short">Short</button></div>
+</div>
+<div class="pcts" id="pct"></div>
+<div class="ing">
+<div class="f"><label>Rango de entrada<span class="od">· en cualquier orden</span></label><div class="rbox" id="brng"><input id="p1" inputmode="decimal" placeholder="precio" autocomplete="off" aria-label="Un extremo del rango"><span class="sepr">↔</span><input id="p2" inputmode="decimal" placeholder="precio" autocomplete="off" aria-label="El otro extremo del rango"></div></div>
+<div class="f"><label class="lsl"><i></i>Stop loss</label><div class="inp slbox" id="bsl"><input id="sl" inputmode="decimal" placeholder="precio" autocomplete="off"></div></div>
+</div>
+<div class="err" id="err"></div>
+</section>
+<section class="disp" id="disp"></section>
+<section class="sec" id="levs"></section>
+<section class="sec" id="ents"></section>
+<section class="sec reglas">
+<div class="rt">🎯 Operativas futuros / spot</div>
+<div class="rl">Apalancamientos <b>x10 - x25</b> BTC</div>
+<div class="rl">Apalancamientos <b>x5 - x15</b> altcoins.</div>
+<div class="rs">Operaciones vistas en tendencias de:</div>
+<div class="rl"><span class="tf">1S</span>→ de 10 a 15 semanas en desarrollarse.</div>
+<div class="rl"><span class="tf">1D</span>→ de 10 a 15 días en desarrollarse.</div>
+<div class="rl"><span class="tf">4H</span>→ 48 horas en desarrollarse.</div>
+<div class="rl"><span class="tf">1H</span>→ 10 a 15 horas en desarrollarse.</div>
+</section>
+</div>
+
+<div id="vAj" hidden>
+<section class="sec ajf">
+<div class="f"><label>Saldo inicial</label><div class="inp"><input id="aSaldo" inputmode="decimal" autocomplete="off"><span class="mask" id="aMask" hidden>••••••</span><span class="u">USDT</span><button class="eye" data-eye aria-label="Mostrar u ocultar el saldo"></button></div></div>
+<div class="f"><label>Tipo de orden que usás en el exchange</label><div class="seg" id="aTipo"><button data-v="cantidad">Por cantidad</button><button data-v="costo">Por costo</button><button data-v="valor">Por valor</button></div></div>
+</section>
+<section class="sec">
+<div class="sh"><span>% de capital en la pantalla principal</span></div>
+<div class="mis" id="mPct"></div>
+<div class="addp"><div class="inp sm" style="width:96px"><input id="addPct" inputmode="decimal" placeholder="ej: 3" autocomplete="off"><span class="u">%</span></div><button class="btn" id="bAddPct">Agregar</button></div>
+<div class="hint">Estos son los botones de % que ves arriba al cargar una operación.</div>
+</section>
+<section class="sec">
+<div class="sh"><span>Entradas parciales</span><div class="step"><button id="nMenos" aria-label="Menos entradas">−</button><b id="nVal"></b><button id="nMas" aria-label="Más entradas">+</button></div></div>
+<div class="wgrid" id="wgrid"></div>
+<div class="wsum" id="wsum"></div>
+<div class="hint">% de la plata de la operación que va en cada entrada. La entrada 1 es la primera que se llena y la última es la más lejana.</div>
+</section>
+<section class="sec">
+<div class="sh"><span>Apalancamientos para BTC</span></div>
+<div class="mis" id="mBTC"></div>
+<div class="selw"><select id="sBTC" aria-label="Agregar apalancamiento para BTC"></select></div>
+</section>
+<section class="sec">
+<div class="sh"><span>Apalancamientos para altcoins</span></div>
+<div class="mis" id="mALT"></div>
+<div class="selw"><select id="sALT" aria-label="Agregar apalancamiento para altcoins"></select></div>
+</section>
+<section class="sec">
+<details><summary>Avanzado: comisiones y margen del exchange</summary>
+<div class="g2">
+<div class="f"><label>Comisión orden limit</label><div class="inp"><input id="aMaker" inputmode="decimal"><span class="u">%</span></div></div>
+<div class="f"><label>Comisión orden mercado</label><div class="inp"><input id="aTaker" inputmode="decimal"><span class="u">%</span></div></div>
+<div class="f"><label>Margen mantenimiento</label><div class="inp"><input id="aMmr" inputmode="decimal"><span class="u">%</span></div></div>
+<div class="f"><label>Colchón mínimo al SL</label><div class="inp"><input id="aCol" inputmode="decimal"><span class="u">%</span></div></div>
+</div>
+<div class="hint">Vienen con valores típicos. El colchón es la distancia mínima entre tu SL y la liquidación para considerarlo seguro.</div>
+</details>
+</section>
+<section class="sec btns"><button class="btn" id="bReset">Volver a valores de fábrica</button><button class="btn pri" data-volver>Listo</button></section>
+</div>
+
+<div id="vGuia" hidden>
+<section class="sec">
+<div class="sh"><span>Cómo se usa, paso a paso</span></div>
+<div class="gp"><span class="n">1</span><div><b>Configurala una vez</b><p>Tocá <strong>⚙ Ajustes</strong> y cargá tu saldo, el tipo de orden que usás en el exchange, los <strong>% de capital</strong> que querés tener como botones, cuántas entradas parciales hacés con el % de cada una, y tus apalancamientos para BTC y para altcoins.</p></div></div>
+<div class="gp"><span class="n">2</span><div><b>Cargá la operación</b><p>Elegí <strong>BTC o Altcoin</strong>, <strong>Long o Short</strong> y el <strong>% de capital</strong> de la señal. Escribí los dos precios del <strong>rango de entrada</strong> (en cualquier orden: la app detecta sola cuál es el mayor y el menor) y el <strong>stop loss</strong> en el cuadro rojo. Nada más.</p></div></div>
+<div class="gp"><span class="n">3</span><div><b>Mirá qué apalancamiento usar</b><p>La calculadora prueba tus apalancamientos y marca con <strong>★ Mejor</strong> el más alto que respeta tu stop loss. Tocá cualquier otro para ver cuánto perdés y por qué conviene o no.</p></div></div>
+<div class="gp"><span class="n">4</span><div><b>Prepará el exchange</b><p>Modo <strong>aislado</strong>, el apalancamiento elegido y el tipo de orden que pusiste en Ajustes.</p></div></div>
+<div class="gp"><span class="n">5</span><div><b>Cargá cada entrada</b><p>En <strong>Qué poner en cada orden</strong> tenés el importe exacto de cada entrada. Tocalo y se copia. El precio de cada orden lo elegís vos mirando las velas.</p></div></div>
+<div class="gp"><span class="n">6</span><div><b>Poné el stop loss y controlá</b><p>Fijate que el <strong>precio de liquidación</strong> que te muestra el exchange quede más allá de tu stop loss, igual que en la calculadora.</p></div></div>
+</section>
+<section class="sec">
+<div class="sh"><span>Qué significa cada cosa</span></div>
+<div class="gl">
+<span class="k badge b-best">★ Mejor</span><span>El apalancamiento más alto de los tuyos que respeta el stop loss.</span>
+<span class="k badge b-ok">✓ Seguro</span><span>También sirve: perdés menos, pero ganás menos.</span>
+<span class="k badge b-tight">! Justo</span><span>La liquidación queda pegada al SL: una mecha te puede liquidar.</span>
+<span class="k badge b-bad">✕ Liquida</span><span>Te liquidan antes de que salte el SL o de que entre una entrada. No conviene.</span>
+<span class="k kv">Margen</span><span>La plata de tu cuenta que ponés en la operación. Es lo máximo que podés perder.</span>
+<span class="k kv">Tamaño</span><span>Margen × apalancamiento: lo que movés en el mercado.</span>
+<span class="k kv">Entrada ≈</span><span>El precio promedio estimado si entran todas las órdenes.</span>
+<span class="k kv liq">Liq. ≈</span><span>Donde el exchange te cierra la posición y perdés todo el margen.</span>
+</div>
+</section>
+<section class="sec">
+<div class="sh"><span>Para tener en cuenta</span></div>
+<ul class="gt">
+<li>Como los precios de las órdenes los elegís vos, la calculadora <strong>estima</strong> el promedio y la liquidación tomando las entradas repartidas parejo dentro del rango. Por eso llevan <strong>≈</strong>.</li>
+<li>La pérdida en el stop loss <strong>ya incluye comisiones</strong> aproximadas. Si tu exchange cobra otras, cambialas en Ajustes → Avanzado.</li>
+<li>Tocá el <strong>ojito</strong> para ocultar tu saldo.</li>
+<li>Todo lo que cargás queda guardado <strong>solo en tu dispositivo</strong>.</li>
+</ul>
+</section>
+<section class="sec">
+<div class="sh"><span>Tenerla como app</span></div>
+<ul class="gt">
+<li><strong>Android:</strong> abrí el link en Chrome → menú ⋮ → <strong>Instalar app</strong> o <strong>Agregar a la pantalla principal</strong>.</li>
+<li><strong>iPhone:</strong> abrí el link en Safari → <strong>Compartir</strong> → <strong>Agregar a inicio</strong>.</li>
+<li><strong>PC:</strong> en Chrome o Edge tocá el ícono de instalar en la barra de direcciones, o usá el botón de <strong>ventana chica</strong> para tenerla al lado del exchange.</li>
+</ul>
+</section>
+<section class="sec btns" style="justify-content:flex-end"><button class="btn pri" data-volver>Empezar a usarla</button></section>
+</div>
+
+<footer class="ft"><div class="fl"><svg width="18" height="18" viewBox="96 52 320 412" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgF" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auF)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inF)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg><span>Creado por</span><button class="fn" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button></div><small>Tocá mi nombre para ver mis redes · Calculadora de Operativa v1.0</small></footer>
+</div>
+
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Redes de RonHack14"><div class="grab"></div><h3>[RonHack14]®</h3>
+<div class="stx">¡Gracias por usar la Calculadora de Operativa! La creé para que calcular cada operación sea rápido y simple, sin perder tiempo cuando hay operativa.<br><br><b>Si te gustó la app</b> y querés apoyar el contenido, seguime en mis redes: ahí comparto novedades, mejoras y nuevas herramientas.<br><br><b>Si querés apoyar económicamente el proyecto</b> para que la calculadora siga creciendo, escribime por Telegram y lo charlamos.</div>
+<div class="snota">La calculadora no recolecta datos: lo que cargás queda solo en tu dispositivo y yo no veo nada.</div>
+<div class="links" id="links"></div>
+<button class="btn" id="cerrarHoja">Cerrar</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFW={1:[100],2:[40,60],3:[25,30,45],4:[20,20,25,35],5:[15,15,20,20,30],6:[10,10,15,20,20,25]};
+const OPC=[...Array(50).keys()].map(i=>i+1).concat([60,75,100,125]);
+const DEF={saldo:30000,oculto:false,pcts:[1,2,5],tipo:"costo",n:4,w:[20,20,25,35],lev:{BTC:[10,15,20,25],ALT:[5,10,15]},mmr:0.5,maker:0.02,taker:0.06,colchon:0.3,activo:"BTC",dir:"LONG",pct:5,p1:null,p2:null,sl:null};
+const REDES=[
+{red:"Instagram",usuario:"@ronhack.14",url:"https://www.instagram.com/ronhack.14/",icono:'<path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>'},
+{red:"X",usuario:"@RonHack14",url:"https://x.com/RonHack14",icono:'<path d="M6 5l12 14M18 5L6 19"/>'},
+{red:"Telegram",usuario:"@RonHack02",nota:"consultas y apoyo",url:"https://t.me/RonHack02",icono:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>'}
+];
+const OJO='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const OJO_NO='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.6 3.4M6.4 6.4A17.3 17.3 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.6-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
+const KEY="rh14_calc_operativa_v1";
+const copia=o=>JSON.parse(JSON.stringify(o));
+let S=copia(DEF),selL=null,PD=0,primeraVez=true;
+try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g&&typeof g==="object"){primeraVez=false;S=Object.assign(copia(DEF),g);S.lev=Object.assign(copia(DEF.lev),g.lev||{});if(!Array.isArray(S.w)||S.w.length!==S.n){S.n=4;S.w=DEFW[4].slice()}if(!Array.isArray(S.pcts))S.pcts=DEF.pcts.slice()}}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function num(s){
+if(s==null)return NaN;
+s=String(s).trim().replace(/[^\d.,-]/g,"");
+if(!s||s==="-")return NaN;
+const c=s.includes(","),d=s.includes(".");
+if(c&&d){const i=Math.max(s.lastIndexOf(","),s.lastIndexOf("."));const dec=s[i];s=s.split(dec===","?".":",").join("");if(dec===",")s=s.replace(",",".");return parseFloat(s)}
+const sp=c?",":d?".":null;
+if(!sp)return parseFloat(s);
+const p=s.split(sp);
+if(p.length>2)return parseFloat(p.join(""));
+if(p[1].length===3&&p[0].replace("-","")!=="0"&&p[0]!=="")return parseFloat(p[0]+p[1]);
+return parseFloat((p[0]||"0")+"."+p[1]);
+}
+function campo(n){
+if(n==null||!isFinite(n))return"";
+let t=(+n.toFixed(8)).toString();
+if(t.includes("e"))t=n.toFixed(8).replace(/0+$/,"");
+let[a,b]=t.split(".");
+if(!b)return a;
+if(b.length===3&&a!=="0")b+="0";
+return a+","+b;
+}
+const nf=(x,mi,ma)=>x.toLocaleString("es-AR",{minimumFractionDigits:mi,maximumFractionDigits:ma});
+const fU=x=>nf(x,2,2);
+const fPc=x=>nf(x*100,2,2)+"%";
+const decs=x=>{if(!(x>0))return 0;const t=(+x.toFixed(8)).toString();return t.includes(".")?t.split(".")[1].length:0};
+function calcPD(){let d=Math.max(decs(S.p1),decs(S.p2),decs(S.sl));const ref=S.p1||S.sl||1;if(ref<1)d=Math.max(d,4);else if(ref<1000)d=Math.max(d,2);return Math.min(d,8)}
+const fP=p=>nf(p,PD,PD);
+const fQ=q=>S.activo==="BTC"?nf(q,4,4):q>=100?nf(q,1,1):q>=1?nf(q,3,3):nf(q,4,4);
+const crudo=x=>{const r=Math.round(x*100)/100;return Number.isInteger(r)?String(r):r.toFixed(2)};
+const sumaW=()=>S.w.reduce((a,b)=>a+(+b||0),0);
+
+function entradas(){
+const a=S.p1,b=S.p2;
+if(!(a>0))return null;
+const hi=Math.max(a,b>0?b:a),lo=Math.min(a,b>0?b:a),n=S.w.length,t=sumaW();
+return S.w.map((x,i)=>({p:n===1?(hi+lo)/2:(S.dir==="LONG"?hi-(hi-lo)*i/(n-1):lo+(hi-lo)*i/(n-1)),w:x/t}));
+}
+function calc(L,E){
+const long=S.dir==="LONG",M=S.saldo*S.pct/100,mm=S.mmr/100;
+let N=0,Q=0,Mk=0,avg=0,liq=0,fallo=null;
+for(let k=0;k<E.length;k++){
+const m=M*E[k].w;N+=m*L;Q+=m*L/E[k].p;Mk+=m;avg=N/Q;
+liq=long?avg*(1-1/L)/(1-mm):avg*(1+1/L)/(1+mm);
+if(k<E.length-1){const nx=E[k+1].p;if(long?liq>=nx:liq<=nx){fallo={tipo:"orden",orden:k+2,margen:Mk,N};break}}
+}
+const r={L,M,N,Q,avg,liq,fallo};
+if(!fallo&&(long?liq>=S.sl:liq<=S.sl))r.fallo={tipo:"sl",margen:M,N};
+r.colchon=long?(S.sl-liq)/S.sl:(liq-S.sl)/S.sl;
+if(r.fallo){r.perdida=r.fallo.margen+r.fallo.N*S.maker/100;r.estado="bad"}
+else{r.perdida=(long?Q*(avg-S.sl):Q*(S.sl-avg))+N*S.maker/100+Q*S.sl*S.taker/100;r.estado=r.colchon*100<S.colchon?"tight":"ok"}
+r.pPct=r.perdida/S.saldo;
+return r;
+}
+
+function estado(r,best,mios){
+if(!mios.includes(r.L))return["out","Máx. seguro","b-out","! Fuera de tus opciones"];
+if(r.estado==="bad")return["bad","✕ Liquida","b-bad","✕ No conviene"];
+if(r.estado==="tight")return["tight","! Justo","b-tight","! Arriesgado"];
+if(r.L===best)return["best","★ Mejor","b-best","★ Mejor opción"];
+return["ok","✓ Seguro","b-ok","✓ Seguro"];
+}
+function porque(r,best,mios){
+const long=S.dir==="LONG",lado=long?"debajo":"arriba";
+if(!mios.includes(r.L))return["warn",`Ninguno de tus apalancamientos respeta este stop loss. El máximo que lo respeta es x${r.L} (liquidación ≈ ${fP(r.liq)}). Conviene bajar el apalancamiento o no entrar.`];
+if(r.estado==="bad"&&r.fallo.tipo==="orden")return["bad",`x${r.L} no conviene: te liquidan en ≈ ${fP(r.liq)}, antes de que entre la entrada ${r.fallo.orden}. Perdés ${fU(r.perdida)} USDT.`];
+if(r.estado==="bad")return["bad",`x${r.L} no conviene: te liquidan en ≈ ${fP(r.liq)}, antes de tocar el SL (${fP(S.sl)}). Perdés todo el margen.`];
+if(r.estado==="tight")return["warn",`x${r.L} es arriesgado: la liquidación (≈ ${fP(r.liq)}) queda pegada al SL. Una mecha te puede liquidar.`];
+if(r.L===best)return["ok",`x${r.L} es el más alto de tus apalancamientos que respeta el SL: la liquidación (≈ ${fP(r.liq)}) queda ${lado} de ${fP(S.sl)}.`];
+return["ok",`x${r.L} también sirve: la liquidación queda lejos del SL. Perdés menos que con x${best||r.L}, pero también ganás menos.`];
+}
+
+function pintarOjo(){
+document.querySelectorAll("[data-eye]").forEach(b=>{b.innerHTML=S.oculto?OJO_NO:OJO;b.title=S.oculto?"Mostrar saldo":"Ocultar saldo"});
+$("hS").textContent="Saldo "+(S.oculto?"••••••":nf(S.saldo,0,2))+" USDT";
+$("aSaldo").hidden=S.oculto;$("aMask").hidden=!S.oculto;
+}
+function marcar(){
+document.querySelectorAll("#activo button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.activo));
+document.querySelectorAll("#dir button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.dir));
+const ps=[...S.pcts].sort((a,b)=>a-b);
+if(ps.length&&!ps.includes(S.pct))S.pct=ps[0];
+$("pct").innerHTML=`<span class="lbl">Capital</span>`+(ps.length?ps.map(v=>`<button class="chip${v===S.pct?" on":""}" data-v="${v}">${nf(v,0,2)}%</button>`).join(""):`<span class="vacia">Agregá tus % en <a data-ir-aj>Ajustes</a></span>`);
+}
+function pintarCampos(){$("p1").value=campo(S.p1);$("p2").value=campo(S.p2);$("sl").value=campo(S.sl);marcar()}
+
+function render(){
+PD=calcPD();pintarOjo();
+const E=entradas(),long=S.dir==="LONG",M=S.saldo*S.pct/100;
+const wOk=Math.abs(sumaW()-100)<0.01;
+const mios=[...new Set(S.lev[S.activo])].sort((a,b)=>a-b);
+let err="";["brng","bsl"].forEach(i=>$(i).classList.remove("bad"));
+if(E&&S.sl>0){const hi=Math.max(...E.map(e=>e.p)),lo=Math.min(...E.map(e=>e.p));
+if(long&&S.sl>=lo){err="En un LONG el stop loss va debajo del rango (menos de "+fP(lo)+").";$("bsl").classList.add("bad")}
+if(!long&&S.sl<=hi){err="En un SHORT el stop loss va arriba del rango (más de "+fP(hi)+").";$("bsl").classList.add("bad")}
+if(!err&&Math.max(hi,S.sl)/Math.min(lo,S.sl)>3){err="Revisá los precios: el rango y el stop loss están muy lejos entre sí.";$("bsl").classList.add("bad")}}
+$("err").textContent=err;
+const listo=E&&S.sl>0&&!err&&wOk&&mios.length&&S.saldo>0&&S.pct>0;
+let r=null,best=null,extra=null,filas=[];
+if(listo){
+filas=mios.map(L=>calc(L,E));
+for(let i=filas.length-1;i>=0;i--)if(filas[i].estado==="ok"){best=filas[i].L;break}
+if(best===null){for(let L=mios[0]-1;L>=1;L--){const t=calc(L,E);if(t.estado==="ok"){extra=t;break}}}
+if(extra)filas.unshift(extra);
+const L=(selL&&filas.some(f=>f.L===selL))?selL:(best??(extra?extra.L:mios[0]));
+r=filas.find(f=>f.L===L);
+}
+const sym=S.activo==="BTC"?"BTCUSDT":"Altcoin";
+let d="";
+if(r){const e=estado(r,best,mios),p=porque(r,best,mios);
+d=`<div class="dt"><span>Apalancamiento</span><span>${r.estado==="bad"?"Si te liquidan":"Si toca el stop loss"}</span></div>
+<div class="dm"><div class="dl"><b class="num"><small>x</small>${r.L}</b><div><span class="badge ${e[2]}">${e[3]}</span></div></div><div class="dp"><b class="num">−${fU(r.perdida)}</b><span class="num">USDT · ${fPc(r.pPct)} del saldo</span></div></div>
+<div class="pos"><div class="pos-h"><span class="sym">${sym}</span><span class="tag ${long?"long":"short"}">${long?"Long":"Short"}</span><span class="tag">Aislado</span><span class="tag">${r.L}x</span><span class="est">estimado</span></div>
+<div class="pos-g"><div><small>Tamaño (USDT)</small><b class="num">${fU(r.M*r.L)}</b></div><div><small>Margen (USDT)</small><b class="num">${fU(r.M)}</b></div><div><small>Precio de entrada ≈</small><b class="num">${fP(r.avg)}</b></div><div class="liq"><small>Precio de liq. ≈</small><b class="num">${fP(r.liq)}</b></div></div></div>
+<div class="dmsg ${p[0]}">${p[1]}</div>`}
+else{let m="Cargá el rango de entrada y el stop loss.";
+if(err)m="Corregí el stop loss para calcular.";else if(!wOk)m=`Los % de las entradas suman ${nf(sumaW(),0,2)}% y tienen que sumar 100%. Corregilos en Ajustes.`;else if(!mios.length)m="Elegí tus apalancamientos en Ajustes.";
+d=`<div class="dt"><span>Apalancamiento</span><span>Si toca el stop loss</span></div>
+<div class="dm"><div class="dl"><b class="num" style="color:var(--dim)"><small>x</small>—</b></div><div class="dp vacio"><b class="num">—</b><span>USDT</span></div></div>
+<div class="pos"><div class="pos-h"><span class="sym">${sym}</span><span class="tag ${long?"long":"short"}">${long?"Long":"Short"}</span><span class="tag">Aislado</span></div>
+<div class="pos-g"><div><small>Tamaño (USDT)</small><b style="color:var(--dim)">—</b></div><div><small>Margen (USDT)</small><b class="num">${S.saldo>0&&S.pct>0?fU(M):"—"}</b></div><div><small>Precio de entrada ≈</small><b style="color:var(--dim)">—</b></div><div class="liq"><small>Precio de liq. ≈</small><b>—</b></div></div></div>
+<div class="dmsg info">${m}</div>`}
+$("disp").innerHTML=d;
+let lv=`<div class="sh"><span>Tus apalancamientos · ${S.activo==="BTC"?"BTC":"altcoins"}</span><span class="mut">tocá uno para verlo</span></div><div class="tiles">`;
+if(listo)filas.forEach(f=>{const e=estado(f,best,mios);lv+=`<button class="lt ${e[0]}${f.L===r.L?" sel":""}" data-l="${f.L}"><b class="num">x${f.L}</b><span class="s">${e[1]}</span><span class="l num">−${fU(f.perdida)}</span></button>`});
+else mios.forEach(L=>{lv+=`<button class="lt" disabled><b class="num" style="color:var(--muted)">x${L}</b><span class="s" style="color:var(--dim)">—</span><span class="l" style="color:var(--dim)">—</span></button>`});
+lv+=`</div>`;
+$("levs").innerHTML=lv;
+const tipoTxt={costo:"Por costo · USDT",valor:"Por valor · USDT",cantidad:"Por cantidad · "+(S.activo==="BTC"?"BTC":"monedas")}[S.tipo];
+let en=`<div class="sh"><span>Qué poner en cada orden</span><span class="pill">${tipoTxt}</span></div>`;
+if(!wOk){en+=`<div class="dmsg bad">Los % de las entradas suman ${nf(sumaW(),0,2)}%. Tienen que sumar 100%: corregilos en Ajustes.</div>`}
+else{const t=sumaW();let tot=0;
+S.w.forEach((x,i)=>{const m=M*x/t;let v=null,u="USDT",ap="";
+if(S.tipo==="costo")v=m;
+else if(r){if(S.tipo==="valor")v=m*r.L;else{v=m*r.L/E[i].p;u=S.activo==="BTC"?"BTC":"mon.";ap="≈ "}}
+if(v!=null)tot+=v;
+en+=`<div class="er"><span class="en">${i+1}</span><div class="ed"><b>Entrada ${i+1}</b><span class="num">${nf(x,0,2)}% · ${nf(S.pct*x/t,0,2)}% del capital</span></div><div class="ea num${v==null?" na":""}">${v==null?"—":`<span class="cp" data-c="${S.tipo==="cantidad"?String(+v.toPrecision(6)):crudo(v)}">${ap}${S.tipo==="cantidad"?fQ(v):fU(v)}</span><small>${u}</small>`}</div></div>`});
+en+=`<div class="tot"><span></span><div class="ed"><b>Total</b><span class="num">${nf(S.pct,0,2)}% del capital</span></div><div class="ea num${S.tipo!=="costo"&&!r?" na":""}">${S.tipo!=="costo"&&!r?"—":(S.tipo==="cantidad"?"≈ "+fQ(tot):fU(tot))+`<small>${S.tipo==="cantidad"?(S.activo==="BTC"?"BTC":"mon."):"USDT"}</small>`}</div></div>`;
+en+=`<div class="nota">${S.tipo==="costo"?"Tocá un importe para copiarlo. ":S.tipo==="valor"?"El valor depende del apalancamiento elegido arriba. ":"La cantidad es aproximada: depende del precio que elijas para cada orden. "}Los precios los elegís vos: para estimar el promedio y la liquidación tomo las entradas repartidas parejo en el rango.</div>`}
+$("ents").innerHTML=en;
+}
+
+function cambio(){selL=null;guardar();marcar();render()}
+[["p1","p1"],["p2","p2"],["sl","sl"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{const v=num(e.target.value);S[k]=isFinite(v)&&v>0?v:null;cambio()}));
+
+document.querySelectorAll("#activo button").forEach(b=>b.onclick=()=>{S.activo=b.dataset.v;cambio()});
+document.querySelectorAll("#dir button").forEach(b=>b.onclick=()=>{S.dir=b.dataset.v;cambio()});
+$("pct").addEventListener("click",e=>{const c=e.target.closest(".chip[data-v]");if(c){S.pct=+c.dataset.v;cambio();return}if(e.target.closest("[data-ir-aj]"))vista("aj")});
+$("levs").addEventListener("click",e=>{const t=e.target.closest(".lt[data-l]");if(t){selL=+t.dataset.l;render()}});
+$("ents").addEventListener("click",e=>{const c=e.target.closest(".cp");if(!c)return;const v=c.dataset.c;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("Copiado: "+v)).catch(()=>toast(v))});
+document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{S.oculto=!S.oculto;guardar();pintarOjo();if(!S.oculto&&!$("vAj").hidden)$("aSaldo").value=campo(S.saldo)});
+
+function pintarAj(){
+$("aSaldo").value=campo(S.saldo);pintarOjo();
+document.querySelectorAll("#aTipo button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.tipo));
+$("nVal").textContent=S.n;
+$("wgrid").innerHTML=S.w.map((x,i)=>`<div class="f"><label>Entrada ${i+1}</label><div class="inp"><input data-i="${i}" inputmode="decimal" value="${campo(x)}" autocomplete="off"><span class="u">%</span></div></div>`).join("");
+pintarSuma();
+["BTC","ALT"].forEach(a=>{
+const sel=[...S.lev[a]].sort((x,y)=>x-y);
+$("m"+a).innerHTML=sel.length?sel.map(L=>`<span class="mi">x${L}<button data-a="${a}" data-del="${L}" aria-label="Sacar x${L}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`).join(""):`<span class="vacia">No elegiste ninguno todavía.</span>`;
+$("s"+a).innerHTML=`<option value="">＋ Agregar apalancamiento</option>`+OPC.filter(L=>!sel.includes(L)).map(L=>`<option value="${L}">x${L}</option>`).join("");
+});
+const ps=[...S.pcts].sort((a,b)=>a-b);
+$("mPct").innerHTML=ps.length?ps.map(v=>`<span class="mi">${nf(v,0,2)}%<button data-delp="${v}" aria-label="Sacar ${nf(v,0,2)}%"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`).join(""):`<span class="vacia">No elegiste ninguno todavía.</span>`;
+$("aMaker").value=campo(S.maker);$("aTaker").value=campo(S.taker);$("aMmr").value=campo(S.mmr);$("aCol").value=campo(S.colchon);
+}
+function pintarSuma(){const t=sumaW(),ok=Math.abs(t-100)<0.01;$("wsum").className="wsum "+(ok?"ok":"bad");$("wsum").textContent=ok?"✓ Total 100%":"Total "+nf(t,0,2)+"% · tiene que dar 100%"}
+$("wgrid").addEventListener("input",e=>{const i=+e.target.dataset.i;const v=num(e.target.value);S.w[i]=isFinite(v)&&v>=0?v:0;guardar();pintarSuma()});
+$("aSaldo").addEventListener("input",e=>{const v=num(e.target.value);if(v>0){S.saldo=v;guardar();pintarOjo()}});
+document.querySelectorAll("#aTipo button").forEach(b=>b.onclick=()=>{S.tipo=b.dataset.v;guardar();pintarAj()});
+const setN=n=>{if(n<1||n>6)return;S.n=n;S.w=DEFW[n].slice();guardar();pintarAj()};
+$("nMenos").onclick=()=>setN(S.n-1);$("nMas").onclick=()=>setN(S.n+1);
+$("mPct").addEventListener("click",e=>{const b=e.target.closest("[data-delp]");if(!b)return;const v=+b.dataset.delp;S.pcts=S.pcts.filter(x=>x!==v);guardar();pintarAj()});
+const addPct=()=>{const v=Math.round(num($("addPct").value)*100)/100;if(v>0&&v<=100){if(!S.pcts.includes(v))S.pcts=[...S.pcts,v].sort((a,b)=>a-b);$("addPct").value="";guardar();pintarAj()}else toast("Poné un % entre 0,01 y 100")};
+$("bAddPct").onclick=addPct;$("addPct").addEventListener("keydown",e=>{if(e.key==="Enter")addPct()});
+["mBTC","mALT"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const a=b.dataset.a,L=+b.dataset.del;S.lev[a]=S.lev[a].filter(x=>x!==L);guardar();pintarAj()}));
+["sBTC","sALT"].forEach(id=>$(id).addEventListener("change",e=>{const L=+e.target.value;if(!L)return;const a=id.slice(1);if(!S.lev[a].includes(L))S.lev[a]=[...S.lev[a],L].sort((x,y)=>x-y);guardar();pintarAj()}));
+[["aMaker","maker"],["aTaker","taker"],["aMmr","mmr"],["aCol","colchon"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{const v=num(e.target.value);if(isFinite(v)&&v>=0){S[k]=v;guardar()}}));
+let resetArm=false;
+$("bReset").onclick=()=>{if(!resetArm){resetArm=true;$("bReset").textContent="¿Seguro? Tocá de nuevo";setTimeout(()=>{resetArm=false;$("bReset").textContent="Volver a valores de fábrica"},3000);return}
+const op={activo:S.activo,dir:S.dir,p1:S.p1,p2:S.p2,sl:S.sl,oculto:S.oculto};S=Object.assign(copia(DEF),op);resetArm=false;$("bReset").textContent="Volver a valores de fábrica";guardar();pintarAj();toast("Ajustes de fábrica")};
+
+function vista(v){$("vCalc").hidden=v!=="calc";$("vAj").hidden=v!=="aj";$("vGuia").hidden=v!=="guia";$("bAj").classList.toggle("on",v==="aj");$("bGuia").classList.toggle("on",v==="guia");$("hT").textContent={calc:"Operativa",aj:"Ajustes",guia:"Guía"}[v];$("hSaldo").hidden=v!=="calc";$("hSub").hidden=v==="calc";$("hSub").textContent={calc:"",aj:"Configurá la calculadora",guia:"Cómo se usa la app"}[v];if(v==="calc")marcar();if(v==="aj")pintarAj();if(v==="calc"){selL=null;render()}window.scrollTo(0,0)}
+$("bAj").onclick=()=>vista($("vAj").hidden?"aj":"calc");
+$("bGuia").onclick=()=>vista($("vGuia").hidden?"guia":"calc");
+document.querySelectorAll("[data-volver]").forEach(b=>b.onclick=()=>vista("calc"));
+
+$("links").innerHTML=REDES.map(r=>`<a href="${r.url}" target="_blank" rel="noopener"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${r.icono}</svg></span><span class="tx"><b>${r.red}</b><small>${r.usuario}${r.nota?" · "+r.nota:""}</small></span><span class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>`).join("");
+const abrirRedes=()=>{$("ov").hidden=false};
+const cerrarRedes=()=>{$("ov").hidden=true};
+document.querySelectorAll("[data-redes]").forEach(b=>b.onclick=abrirRedes);
+$("cerrarHoja").onclick=cerrarRedes;
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov")cerrarRedes()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrarRedes()});
+
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const movil=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+if(!movil&&!standalone&&window.name!=="rh14calc"&&window.innerWidth>560)$("bVent").hidden=false;
+$("bVent").onclick=()=>{const w=window.open(location.href,"rh14calc","popup=yes,width=440,height=900");if(!w)toast("El navegador bloqueó la ventana: permití ventanas emergentes")};
+if(standalone&&!movil){try{if(!localStorage.getItem(KEY+"_tam")){window.resizeTo(460,940);localStorage.setItem(KEY+"_tam","1")}}catch(e){}}
+let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1500)}
+pintarCampos();render();
+if(primeraVez){guardar();vista("guia")}
+</script>
+<script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
