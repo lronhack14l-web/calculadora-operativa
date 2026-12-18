@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Operativa">
 <meta name="application-name" content="Operativa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3CradialGradient id=%22bgV%22 cx=%2250%25%22 cy=%2242%25%22 r=%2270%25%22%3E%3Cstop offset=%220%22 stop-color=%22%231A2130%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0E11%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22auV%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBE7A1%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23E2B54E%22/%3E%3Cstop offset=%22.62%22 stop-color=%22%23A97A25%22/%3E%3Cstop offset=%221%22 stop-color=%22%23F0CF75%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22grV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233FE0A0%22/%3E%3Cstop offset=%221%22 stop-color=%22%230FA06A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22inV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23151B26%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0F15%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 fill=%22url(%23bgV)%22/%3E%3Cg transform=%22translate(256 258) scale(1.0) translate(-256 -258)%22%3E%3Cpath d=%22M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z%22 fill=%22url(%23auV)%22/%3E%3Cpath d=%22M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z%22 fill=%22url(%23inV)%22/%3E%3Cpolyline points=%22178,296 224,250 260,276 328,200%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%22290,196 332,196 332,238%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cline x1=%22198%22 y1=%22346%22 x2=%22314%22 y2=%22346%22 stroke=%22%23F6465D%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-dasharray=%2224 16%22/%3E%3C/g%3E%3C/svg%3E">
-<title>Calculadora de Operativa v1.6 [RonHack14]®</title>
+<title>Calculadora de Operativa v1.7 [RonHack14]®</title>
 <style>
 :root{--bg:#06080B;--panel:#0E1218;--panel2:#151B24;--lcd:#0A0E14;--line:#1F2731;--line2:#2A3340;--text:#E7ECF2;--muted:#8792A2;--dim:#5D6878;--acc:#8B7BFF;--acc-soft:#B3A8FF;--acc-bg:rgba(139,123,255,.14);--acc-bd:rgba(139,123,255,.5);--pos:#22C38A;--pos-bg:rgba(34,195,138,.12);--pos-bd:rgba(34,195,138,.45);--warn:#F3A632;--warn-bg:rgba(243,166,50,.12);--warn-bd:rgba(243,166,50,.45);--neg:#F2495C;--neg-bg:rgba(242,73,92,.11);--neg-bd:rgba(242,73,92,.45);--liq:#FF8A1F;--liq-bg:rgba(255,138,31,.16);--liq-bd:rgba(255,138,31,.55);--font:"Inter","SF Pro Display","Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,7 +44,9 @@ main{overflow-x:clip}
 html[data-dir="der"] .vista{animation-name:entraDer}
 @keyframes entra{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 @keyframes entraDer{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.vista{animation:none}}
+#vCalc>section.solapa{animation:entra .22s ease}
+html[data-dir="der"] #vCalc>section.solapa{animation-name:entraDer}
+@media (prefers-reduced-motion:reduce){.vista,#vCalc>section.solapa{animation:none}}
 .sec{padding:13px 14px;border-bottom:1px solid var(--line)}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
 .sh>span:first-child{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -490,7 +492,7 @@ html,body{background:var(--panel)}
 <ul class="gt">
 <li>Usá la <strong>barra de abajo</strong> para ir a Calculadora, Ajustes o Guía.</li>
 <li>Arriba de la calculadora cambiás entre las solapas <strong>Apalancamiento</strong> y <strong>Poder de trading</strong> tocándolas. La señal la cargás una vez y la ves de las dos formas. Si no usás Quantfury, apagá Poder de trading en Ajustes y queda solo Apalancamiento.</li>
-<li>También podés <strong>deslizar el dedo de costado</strong> para pasar de una pantalla a otra, o usar el botón <strong>atrás</strong> del celular.</li>
+<li>También podés <strong>deslizar el dedo de costado</strong>: en la calculadora primero pasás de <strong>Apalancamiento</strong> a <strong>Poder de trading</strong>, y el siguiente deslizamiento te lleva a Ajustes y a la Guía. Al volver deslizando, llegás a Poder de trading y después a Apalancamiento. El botón <strong>atrás</strong> del celular también te devuelve.</li>
 <li>En <strong>Ajustes</strong>, tocá el botón <strong>(i)</strong> de cada sección si querés leer para qué sirve.</li>
 <li>Tocá mi firma <strong>[RonHack14]®</strong> para ver mis redes. Esa ventana se cierra deslizándola hacia abajo.</li>
 </ul>
@@ -519,7 +521,7 @@ html,body{background:var(--panel)}
 </div>
 </main>
 
-<footer class="ft"><div class="fl"><svg width="18" height="18" viewBox="96 52 320 412" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgF" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auF)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inF)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg><span>Creado por</span><button class="fn" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button></div><small>Tocá mi nombre para ver mis redes · Calculadora de Operativa v1.6</small></footer>
+<footer class="ft"><div class="fl"><svg width="18" height="18" viewBox="96 52 320 412" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgF" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auF)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inF)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg><span>Creado por</span><button class="fn" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button></div><small>Tocá mi nombre para ver mis redes · Calculadora de Operativa v1.7</small></footer>
 </div>
 
 <nav class="nav" aria-label="Secciones">
@@ -788,7 +790,8 @@ let tiraTocada=false;
 
 function cambio(){selL=null;guardar();marcar();render()}
 [["p1","p1"],["p2","p2"],["sl","sl"],["tp","tp"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{const v=num(e.target.value);S[k]=isFinite(v)&&v>0?v:null;cambio()}));
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{if(b.dataset.m===S.modo)return;guardar();S.modo=b.dataset.m;const o=S.ops[S.activo]||{};selL=S.memOn===false?null:(o[kSel()]??null);guardar();marcar();render()});
+function ponerModo(m,anim){if(m===S.modo)return;guardar();S.modo=m;const o=S.ops[S.activo]||{};selL=S.memOn===false?null:(o[kSel()]??null);guardar();if(anim){document.documentElement.dataset.dir=m==="po"?"":"der";$("vCalc").querySelectorAll(":scope>section").forEach(s=>{s.classList.remove("solapa");void s.offsetWidth;s.classList.add("solapa")})}marcar();render()}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>ponerModo(b.dataset.m,true));
 document.querySelectorAll("#activo button").forEach(b=>b.onclick=()=>{if(b.dataset.v===S.activo)return;guardar();S.activo=b.dataset.v;cargarOp(S.activo);pintarCampos();guardar();render()});
 $("bLimpiar").onclick=()=>{S.p1=S.p2=S.sl=S.tp=null;selL=null;pintarCampos();guardar();render();toast("Listo: se borró lo cargado en "+(S.activo==="BTC"?"BTC":"altcoins"));if(!movil)$("p1").focus()};
 document.querySelectorAll("#dir button").forEach(b=>b.onclick=()=>{S.dir=b.dataset.v;cambio()});
@@ -892,14 +895,17 @@ window.addEventListener("hashchange",()=>{if(hojaAbierta)cerrarRedes(true);mostr
 let toque=null;
 document.addEventListener("touchstart",e=>{
 if(e.touches.length!==1||hojaAbierta){toque=null;return}
-const el=e.target&&e.target.closest?e.target:document.body;if(el.closest("input,textarea,select,.tiles,.mis,.seg,.rbox,.pcts,.sw,.nav,.tabs")){toque=null;return}
+const el=e.target&&e.target.closest?e.target:document.body;if(el.closest("input,textarea,select,.tiles,.mis,.seg,.rbox,.pcts,.sw,.nav")){toque=null;return}
 toque={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};
 },{passive:true});
 document.addEventListener("touchend",e=>{
 if(!toque)return;
 const dx=e.changedTouches[0].clientX-toque.x,dy=e.changedTouches[0].clientY-toque.y,dt=Date.now()-toque.t;toque=null;
 if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2||dt>700)return;
-const i=VISTAS.indexOf(vistaAct),j=i+(dx<0?1:-1);if(j<0||j>=VISTAS.length)return;
+const sig=dx<0,dos=S.poOn!==false;
+if(vistaAct==="calculadora"&&dos){if(sig&&S.modo==="ap"){ponerModo("po",true);return}if(!sig&&S.modo==="po"){ponerModo("ap",true);return}}
+const i=VISTAS.indexOf(vistaAct),j=i+(sig?1:-1);if(j<0||j>=VISTAS.length)return;
+if(VISTAS[j]==="calculadora"&&dos&&S.modo!=="po")ponerModo("po",false);
 ir(VISTAS[j]);
 },{passive:true});
 
