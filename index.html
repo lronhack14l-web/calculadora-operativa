@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Operativa">
 <meta name="application-name" content="Operativa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3CradialGradient id=%22bgV%22 cx=%2250%25%22 cy=%2242%25%22 r=%2270%25%22%3E%3Cstop offset=%220%22 stop-color=%22%231A2130%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0E11%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22auV%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBE7A1%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23E2B54E%22/%3E%3Cstop offset=%22.62%22 stop-color=%22%23A97A25%22/%3E%3Cstop offset=%221%22 stop-color=%22%23F0CF75%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22grV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233FE0A0%22/%3E%3Cstop offset=%221%22 stop-color=%22%230FA06A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22inV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23151B26%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0F15%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 fill=%22url(%23bgV)%22/%3E%3Cg transform=%22translate(256 258) scale(1.0) translate(-256 -258)%22%3E%3Cpath d=%22M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z%22 fill=%22url(%23auV)%22/%3E%3Cpath d=%22M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z%22 fill=%22url(%23inV)%22/%3E%3Cpolyline points=%22178,296 224,250 260,276 328,200%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%22290,196 332,196 332,238%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cline x1=%22198%22 y1=%22346%22 x2=%22314%22 y2=%22346%22 stroke=%22%23F6465D%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-dasharray=%2224 16%22/%3E%3C/g%3E%3C/svg%3E">
-<title>Calculadora de Operativa v1.4 [RonHack14]®</title>
+<title>Calculadora de Operativa v1.5 [RonHack14]®</title>
 <style>
 :root{--bg:#06080B;--panel:#0E1218;--panel2:#151B24;--lcd:#0A0E14;--line:#1F2731;--line2:#2A3340;--text:#E7ECF2;--muted:#8792A2;--dim:#5D6878;--acc:#8B7BFF;--acc-soft:#B3A8FF;--acc-bg:rgba(139,123,255,.14);--acc-bd:rgba(139,123,255,.5);--pos:#22C38A;--pos-bg:rgba(34,195,138,.12);--pos-bd:rgba(34,195,138,.45);--warn:#F3A632;--warn-bg:rgba(243,166,50,.12);--warn-bd:rgba(243,166,50,.45);--neg:#F2495C;--neg-bg:rgba(242,73,92,.11);--neg-bd:rgba(242,73,92,.45);--liq:#FF8A1F;--liq-bg:rgba(255,138,31,.16);--liq-bd:rgba(255,138,31,.55);--font:"Inter","SF Pro Display","Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -58,6 +58,9 @@ html[data-dir="der"] .vista{animation-name:entraDer}
 .pcts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
 .pcts .lbl{font-size:12px;color:var(--muted);margin-right:2px;white-space:nowrap}
 .pcts .vacia a{color:var(--acc-soft);cursor:pointer;text-decoration:underline}
+.pcrow{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px}
+.pcrow .pcts{flex:1;min-width:0;margin-bottom:0}
+.btn.limpiar{flex:none;height:34px;display:inline-flex;align-items:center;gap:6px;padding:0 11px}
 .chip{height:34px;min-width:46px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);font-size:13.5px;font-weight:600;color:var(--muted)}
 .chip.on{border-color:var(--acc-bd);background:var(--acc-bg);color:var(--text)}
 .f{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -331,7 +334,7 @@ html,body{background:var(--panel)}
 <div class="seg" id="activo"><button data-v="BTC">BTC</button><button data-v="ALT">Altcoin</button></div>
 <div class="seg" id="dir"><button data-v="LONG" class="long">Long</button><button data-v="SHORT" class="short">Short</button></div>
 </div>
-<div class="pcts" id="pct"></div>
+<div class="pcrow"><div class="pcts" id="pct"></div><button class="btn limpiar" id="bLimpiar" title="Borrar rango, stop loss y take profit"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20.5h11"/><path d="M4.9 14.6l8.2-8.2a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L12.3 18.2a2 2 0 0 1-1.4.6H8.7a2 2 0 0 1-1.4-.6l-2.4-2.4a.8.8 0 0 1 0-1.2z"/><path d="M9.2 10.3l5.5 5.5"/></svg>Limpiar</button></div>
 <div class="ing" id="ing">
 <div class="f fr"><label>Rango de entrada<span class="od">· en cualquier orden</span></label><div class="rbox" id="brng"><input id="p1" inputmode="decimal" placeholder="precio" autocomplete="off" aria-label="Un extremo del rango"><span class="sepr"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4M3.5 12h17"/></svg></span><input id="p2" inputmode="decimal" placeholder="precio" autocomplete="off" aria-label="El otro extremo del rango"></div></div>
 <div class="f"><label class="lsl"><i></i>Stop loss</label><div class="inp slbox" id="bsl"><input id="sl" inputmode="decimal" placeholder="precio" autocomplete="off"></div></div>
@@ -393,6 +396,10 @@ html,body{background:var(--panel)}
 <div class="subsw" id="rrF"><div class="ajt"><b>Relación riesgo/beneficio</b><small>Cuánto podés ganar por cada 1 que arriesgás</small></div><label class="sw"><input type="checkbox" id="rrOn" aria-label="Mostrar relación riesgo/beneficio"><span></span></label></div>
 </section>
 <section class="aj">
+<div class="ajh"><span class="em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 1 0 2.5-6"/><path d="M3.6 4.4v4h4"/><path d="M12 7.6v4.8l3.2 2"/></svg></span><div class="ajt"><b>Memoria por activo</b><small>Recuerda lo último de BTC y de altcoins</small></div><button class="inf" data-inf aria-label="Qué es esto" title="Qué es esto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7h.01"/></svg></button><label class="sw"><input type="checkbox" id="memOn" aria-label="Activar memoria por activo"><span></span></label></div>
+<div class="ajd" hidden>Con la memoria activada, la calculadora guarda por separado lo último que cargaste en <strong>BTC</strong> y en <strong>altcoins</strong>: Long o Short, % de capital, rango, stop loss, take profit y el apalancamiento que tocaste. Al cambiar de uno a otro, o al volver a abrir la app, sigue como la dejaste. Si la desactivás, cada vez que cambiás de activo o abrís la app empezás con los campos vacíos. El botón <strong>Limpiar</strong> borra lo cargado cuando quieras.</div>
+</section>
+<section class="aj">
 <div class="ajh"><span class="em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19l4.6-12 4.6 12"/><path d="M4.2 14.8h5.8"/><path d="M14 19l3.4-8.6 3.4 8.6"/><path d="M15.2 16.2h4.4"/></svg></span><div class="ajt"><b>Tamaño de la letra</b><small>Agranda o achica toda la app</small></div><button class="inf" data-inf aria-label="Qué es esto" title="Qué es esto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7h.01"/></svg></button></div>
 <div class="ajd" hidden>Agranda o achica toda la app de forma pareja: letras, botones, íconos y cuadros, manteniendo las proporciones. Usá A− y A+ o mové la barra, y con <strong>Volver al tamaño normal</strong> la dejás como venía.</div>
 <div class="escala"><button class="esb" id="eMenos" aria-label="Achicar">A−</button><input type="range" id="eRange" min="80" max="130" step="5" aria-label="Tamaño de la letra"><button class="esb" id="eMas" aria-label="Agrandar" style="font-size:17px">A+</button></div>
@@ -415,7 +422,7 @@ html,body{background:var(--panel)}
 <section class="sec">
 <div class="sh"><span>Cómo se usa, paso a paso</span></div>
 <div class="gp"><span class="n">1</span><div><b>Configurala una vez</b><p>Entrá a <strong>Ajustes</strong> (abajo) y cargá tu saldo, el tipo de orden que usás en el exchange, tus <strong>% de capital</strong>, tus entradas parciales y tus apalancamientos. Si querés, activá una <strong>pérdida máxima</strong>.</p></div></div>
-<div class="gp"><span class="n">2</span><div><b>Cargá la operación</b><p>Elegí <strong>BTC o Altcoin</strong>, <strong>Long o Short</strong> y el <strong>% de capital</strong> de la señal. Escribí los dos precios del <strong>rango de entrada</strong> (en cualquier orden) y el <strong>stop loss</strong> en el cuadro rojo. Si activaste el take profit en Ajustes, cargalo en el cuadro verde.</p></div></div>
+<div class="gp"><span class="n">2</span><div><b>Cargá la operación</b><p>Elegí <strong>BTC o Altcoin</strong>, <strong>Long o Short</strong> y el <strong>% de capital</strong> de la señal. Escribí los dos precios del <strong>rango de entrada</strong> (en cualquier orden) y el <strong>stop loss</strong> en el cuadro rojo. Si activaste el take profit en Ajustes, cargalo en el cuadro verde. Para empezar una operación nueva, tocá <strong>Limpiar</strong>.</p></div></div>
 <div class="gp"><span class="n">3</span><div><b>Mirá qué apalancamiento usar</b><p>Arriba tenés el recomendado. Deslizá la fila de apalancamientos de costado para ver todos: <strong>Mejor</strong> es el más alto que respeta tu stop loss. Tocá cualquiera para ver cuánto perdés y por qué conviene o no.</p></div></div>
 <div class="gp"><span class="n">4</span><div><b>Prepará el exchange</b><p>Modo <strong>aislado</strong>, el apalancamiento elegido y el tipo de orden que pusiste en Ajustes.</p></div></div>
 <div class="gp"><span class="n">5</span><div><b>Cargá cada entrada</b><p>En <strong>Qué poner en cada orden</strong> tenés el importe exacto de cada entrada. Tocalo y se copia. El precio de cada orden lo elegís vos mirando las velas.</p></div></div>
@@ -452,6 +459,7 @@ html,body{background:var(--panel)}
 <li>Como los precios de las órdenes los elegís vos, la calculadora <strong>estima</strong> el promedio y la liquidación tomando las entradas repartidas parejo dentro del rango. Por eso llevan <strong>≈</strong>.</li>
 <li>La pérdida en el stop loss <strong>ya incluye comisiones</strong> aproximadas.</li>
 <li>En <strong>Ajustes → Tamaño de la letra</strong> agrandás o achicás toda la app a tu gusto.</li>
+<li>Con la <strong>memoria por activo</strong> (viene activada) la calculadora recuerda lo último que cargaste en BTC y en altcoins por separado: al cambiar de uno a otro, o al volver a abrirla, sigue como la dejaste. Se apaga en Ajustes.</li>
 <li>Todo lo que cargás queda guardado <strong>solo en tu dispositivo</strong>.</li>
 <li>Cuando haya una <strong>versión nueva</strong>, la app te avisa con un cartel: tocás <strong>Actualizar</strong> y listo.</li>
 </ul>
@@ -468,7 +476,7 @@ html,body{background:var(--panel)}
 </div>
 </main>
 
-<footer class="ft"><div class="fl"><svg width="18" height="18" viewBox="96 52 320 412" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgF" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auF)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inF)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg><span>Creado por</span><button class="fn" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button></div><small>Tocá mi nombre para ver mis redes · Calculadora de Operativa v1.4</small></footer>
+<footer class="ft"><div class="fl"><svg width="18" height="18" viewBox="96 52 320 412" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgF" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auF)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inF)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg><span>Creado por</span><button class="fn" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button></div><small>Tocá mi nombre para ver mis redes · Calculadora de Operativa v1.5</small></footer>
 </div>
 
 <nav class="nav" aria-label="Secciones">
@@ -489,7 +497,9 @@ html,body{background:var(--panel)}
 <script>
 const DEFW={1:[100],2:[40,60],3:[25,30,45],4:[20,20,25,35],5:[15,15,20,20,30],6:[10,10,15,20,20,25]};
 const OPC=[...Array(50).keys()].map(i=>i+1).concat([60,75,100,125]);
-const DEF={saldo:30000,oculto:false,pcts:[1,2,5],tipo:"costo",n:4,w:[20,20,25,35],lev:{BTC:{modo:"rango",desde:10,hasta:25,paso:1,lista:[10,15,20,25]},ALT:{modo:"rango",desde:5,hasta:15,paso:1,lista:[5,10,15]}},lim:{on:false,monto:1000},escala:100,tpOn:false,rrOn:true,tp:null,mmr:0.5,maker:0.02,taker:0.06,colchon:0.3,activo:"BTC",dir:"LONG",pct:5,p1:null,p2:null,sl:null};
+const OPD={dir:"LONG",pct:5,p1:null,p2:null,sl:null,tp:null,selL:null};
+const CAMPOS_OP=["dir","pct","p1","p2","sl","tp"];
+const DEF={memOn:true,ops:{BTC:Object.assign({},OPD),ALT:Object.assign({},OPD)},saldo:30000,oculto:false,pcts:[1,2,5],tipo:"costo",n:4,w:[20,20,25,35],lev:{BTC:{modo:"rango",desde:10,hasta:25,paso:1,lista:[10,15,20,25]},ALT:{modo:"rango",desde:5,hasta:15,paso:1,lista:[5,10,15]}},lim:{on:false,monto:1000},escala:100,tpOn:false,rrOn:true,tp:null,mmr:0.5,maker:0.02,taker:0.06,colchon:0.3,activo:"BTC",dir:"LONG",pct:5,p1:null,p2:null,sl:null};
 const REDES=[
 {red:"Instagram",usuario:"@ronhack.14",url:"https://www.instagram.com/ronhack.14/",icono:'<path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>'},
 {red:"X",usuario:"@RonHack14",url:"https://x.com/RonHack14",icono:'<path d="M6 5l12 14M18 5L6 19"/>'},
@@ -506,8 +516,11 @@ let S=copia(DEF),selL=null,PD=0,primeraVez=true;
 try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g&&typeof g==="object"){primeraVez=false;S=Object.assign(copia(DEF),g);
 ["BTC","ALT"].forEach(a=>{const v=g.lev&&g.lev[a];if(Array.isArray(v))S.lev[a]=Object.assign(copia(DEF.lev[a]),{modo:"lista",lista:v});else S.lev[a]=Object.assign(copia(DEF.lev[a]),v||{})});
 S.lim=Object.assign(copia(DEF.lim),g.lim||{});
-if(!Array.isArray(S.w)||S.w.length!==S.n){S.n=4;S.w=DEFW[4].slice()}if(!Array.isArray(S.pcts))S.pcts=DEF.pcts.slice()}}catch(e){}
-const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!Array.isArray(S.w)||S.w.length!==S.n){S.n=4;S.w=DEFW[4].slice()}if(!Array.isArray(S.pcts))S.pcts=DEF.pcts.slice();
+S.ops={BTC:Object.assign({},OPD,(g.ops||{}).BTC||{}),ALT:Object.assign({},OPD,(g.ops||{}).ALT||{})};
+if(!g.ops)CAMPOS_OP.forEach(k=>{if(k in g)S.ops[S.activo][k]=g[k]})}}catch(e){}
+const guardar=()=>{const o=S.ops[S.activo]||(S.ops[S.activo]={});CAMPOS_OP.forEach(k=>o[k]=S[k]);o.selL=selL;if(S.memOn===false){["p1","p2","sl","tp"].forEach(k=>o[k]=null);o.selL=null}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function cargarOp(a){if(S.memOn===false){S.p1=S.p2=S.sl=S.tp=null;selL=null;return}const o=Object.assign({},OPD,S.ops[a]||{});CAMPOS_OP.forEach(k=>S[k]=o[k]);selL=o.selL??null}
 const escala=()=>Math.min(130,Math.max(80,Math.round((+S.escala||100)/5)*5));
 const aplicarEscala=()=>{const v=escala();document.documentElement.style.zoom=v===100?"":String(v/100)};
 aplicarEscala();
@@ -690,10 +703,11 @@ let tiraTocada=false;
 
 function cambio(){selL=null;guardar();marcar();render()}
 [["p1","p1"],["p2","p2"],["sl","sl"],["tp","tp"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{const v=num(e.target.value);S[k]=isFinite(v)&&v>0?v:null;cambio()}));
-document.querySelectorAll("#activo button").forEach(b=>b.onclick=()=>{S.activo=b.dataset.v;cambio()});
+document.querySelectorAll("#activo button").forEach(b=>b.onclick=()=>{if(b.dataset.v===S.activo)return;guardar();S.activo=b.dataset.v;cargarOp(S.activo);pintarCampos();guardar();render()});
+$("bLimpiar").onclick=()=>{S.p1=S.p2=S.sl=S.tp=null;selL=null;pintarCampos();guardar();render();toast("Listo: se borró lo cargado en "+(S.activo==="BTC"?"BTC":"altcoins"));if(!movil)$("p1").focus()};
 document.querySelectorAll("#dir button").forEach(b=>b.onclick=()=>{S.dir=b.dataset.v;cambio()});
 $("pct").addEventListener("click",e=>{const c=e.target.closest(".chip[data-v]");if(c){S.pct=+c.dataset.v;cambio();return}if(e.target.closest("[data-ir-aj]"))ir("ajustes")});
-$("levs").addEventListener("click",e=>{const t=e.target.closest(".lt[data-l]");if(t){selL=+t.dataset.l;tiraTocada=true;render()}});
+$("levs").addEventListener("click",e=>{const t=e.target.closest(".lt[data-l]");if(t){selL=+t.dataset.l;tiraTocada=true;guardar();render()}});
 $("levs").addEventListener("wheel",e=>{const tl=e.target.closest(".tiles");if(!tl)return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&tl.scrollWidth>tl.clientWidth){tl.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 $("ents").addEventListener("click",e=>{const c=e.target.closest(".cp");if(!c)return;const v=c.dataset.c;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("Copiado: "+v)).catch(()=>toast(v))});
 document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{S.oculto=!S.oculto;guardar();pintarOjo();if(!S.oculto)$("aSaldo").value=miles(S.saldo);pintarEjemplos()});
@@ -729,7 +743,7 @@ $("nVal").textContent=S.n;
 $("wgrid").innerHTML=S.w.map((x,i)=>`<div class="f"><label>Entrada ${i+1}</label><div class="inp"><input data-i="${i}" inputmode="decimal" value="${campo(x)}" autocomplete="off"><span class="u">%</span></div></div>`).join("");
 pintarSuma();
 bloqueLev("BTC");bloqueLev("ALT");
-pintarEscala();$("tpOn").checked=S.tpOn;$("rrOn").checked=S.rrOn;$("rrF").hidden=!S.tpOn;$("limOn").checked=S.lim.on;$("limF").hidden=!S.lim.on;if(document.activeElement!==$("limMonto"))$("limMonto").value=miles(S.lim.monto);
+pintarEscala();$("memOn").checked=S.memOn!==false;$("tpOn").checked=S.tpOn;$("rrOn").checked=S.rrOn;$("rrF").hidden=!S.tpOn;$("limOn").checked=S.lim.on;$("limF").hidden=!S.lim.on;if(document.activeElement!==$("limMonto"))$("limMonto").value=miles(S.lim.monto);
 $("aMaker").value=campo(S.maker);$("aTaker").value=campo(S.taker);$("aMmr").value=campo(S.mmr);$("aCol").value=campo(S.colchon);
 pintarEjemplos();
 }
@@ -754,6 +768,7 @@ function pintarEscala(){const v=escala();$("eRange").value=v;$("eTxt").textConte
 const ponerEscala=v=>{S.escala=Math.min(130,Math.max(80,Math.round(v/5)*5));guardar();aplicarEscala();pintarEscala()};
 $("eRange").addEventListener("input",e=>ponerEscala(+e.target.value));
 $("eMenos").onclick=()=>ponerEscala(escala()-5);$("eMas").onclick=()=>ponerEscala(escala()+5);$("e100").onclick=()=>ponerEscala(100);
+$("memOn").addEventListener("change",e=>{S.memOn=e.target.checked;if(!S.memOn)["BTC","ALT"].forEach(a=>{const o=S.ops[a];if(o){o.p1=o.p2=o.sl=o.tp=null;o.selL=null}});guardar()});
 $("tpOn").addEventListener("change",e=>{S.tpOn=e.target.checked;guardar();$("rrF").hidden=!S.tpOn});
 $("rrOn").addEventListener("change",e=>{S.rrOn=e.target.checked;guardar()});
 $("limOn").addEventListener("change",e=>{S.lim.on=e.target.checked;guardar();$("limF").hidden=!S.lim.on;if(S.lim.on)$("limMonto").focus()});
@@ -762,7 +777,7 @@ $("limMonto").addEventListener("blur",e=>{e.target.value=miles(S.lim.monto)});
 [["aMaker","maker"],["aTaker","taker"],["aMmr","mmr"],["aCol","colchon"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{const v=num(e.target.value);if(isFinite(v)&&v>=0){S[k]=v;guardar()}}));
 let resetArm=false;
 $("bReset").onclick=()=>{if(!resetArm){resetArm=true;$("bReset").textContent="¿Seguro? Tocá de nuevo";setTimeout(()=>{resetArm=false;$("bReset").textContent="Volver a valores de fábrica"},3000);return}
-const op={activo:S.activo,dir:S.dir,p1:S.p1,p2:S.p2,sl:S.sl,tp:S.tp,oculto:S.oculto};S=Object.assign(copia(DEF),op);aplicarEscala();resetArm=false;$("bReset").textContent="Volver a valores de fábrica";guardar();pintarAj();toast("Ajustes de fábrica")};
+const op={activo:S.activo,ops:S.ops,dir:S.dir,pct:S.pct,p1:S.p1,p2:S.p2,sl:S.sl,tp:S.tp,oculto:S.oculto};S=Object.assign(copia(DEF),op);aplicarEscala();resetArm=false;$("bReset").textContent="Volver a valores de fábrica";guardar();pintarAj();toast("Ajustes de fábrica")};
 
 let vistaAct="calculadora";
 const vistaDeHash=()=>{const h=location.hash.replace("#","");return VISTAS.includes(h)?h:"calculadora"};
@@ -774,7 +789,7 @@ document.querySelectorAll(".nav a").forEach(x=>x.classList.toggle("on",x.dataset
 $("hT").textContent={calculadora:"Operativa",ajustes:"Ajustes",guia:"Guía"}[v];
 $("hSaldo").hidden=v!=="calculadora";$("hSub").hidden=v==="calculadora";$("hSub").textContent={calculadora:"",ajustes:"Configurá la calculadora a tu manera",guia:"Cómo se usa la app"}[v];
 if(v==="ajustes")pintarAj();
-if(v==="calculadora"){selL=null;marcar();render()}
+if(v==="calculadora"){marcar();render()}
 window.scrollTo(0,0);
 }
 function ir(v){if(vistaDeHash()===v&&location.hash)return;location.hash=v}
@@ -826,7 +841,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 }
 $("bUpd").onclick=()=>location.reload();
 
-pintarCampos();
+cargarOp(S.activo);pintarCampos();
 if(primeraVez){guardar();try{history.replaceState(null,"","#calculadora");history.pushState(null,"","#guia")}catch(e){}mostrar("guia")}
 else mostrar(vistaDeHash());
 </script>
