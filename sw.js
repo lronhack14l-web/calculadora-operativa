@@ -1,5 +1,5 @@
 const PREFIJO = 'operativa-';
-const CACHE = PREFIJO + 'f7c4857f6b';
+const CACHE = PREFIJO + '7fa813f7e0';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
