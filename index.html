@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Operativa">
 <meta name="application-name" content="Operativa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3CradialGradient id=%22bgV%22 cx=%2250%25%22 cy=%2242%25%22 r=%2270%25%22%3E%3Cstop offset=%220%22 stop-color=%22%231A2130%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0E11%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22auV%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBE7A1%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23E2B54E%22/%3E%3Cstop offset=%22.62%22 stop-color=%22%23A97A25%22/%3E%3Cstop offset=%221%22 stop-color=%22%23F0CF75%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22grV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233FE0A0%22/%3E%3Cstop offset=%221%22 stop-color=%22%230FA06A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22inV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23151B26%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0F15%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 fill=%22url(%23bgV)%22/%3E%3Cg transform=%22translate(256 258) scale(1.0) translate(-256 -258)%22%3E%3Cpath d=%22M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z%22 fill=%22url(%23auV)%22/%3E%3Cpath d=%22M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z%22 fill=%22url(%23inV)%22/%3E%3Cpolyline points=%22178,296 224,250 260,276 328,200%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%22290,196 332,196 332,238%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cline x1=%22198%22 y1=%22346%22 x2=%22314%22 y2=%22346%22 stroke=%22%23F6465D%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-dasharray=%2224 16%22/%3E%3C/g%3E%3C/svg%3E">
-<title>Calculadora de Operativa v2.0 [RonHack14]®</title>
+<title>Calculadora de Operativa v2.1 [RonHack14]®</title>
 <style>
 :root{--bg:#06080B;--panel:#0E1218;--panel2:#151B24;--lcd:#0A0E14;--line:#1F2731;--line2:#2A3340;--text:#E7ECF2;--muted:#8792A2;--dim:#5D6878;--acc:#8B7BFF;--acc-soft:#B3A8FF;--acc-bg:rgba(139,123,255,.14);--acc-bd:rgba(139,123,255,.5);--pos:#22C38A;--pos-bg:rgba(34,195,138,.12);--pos-bd:rgba(34,195,138,.45);--warn:#F3A632;--warn-bg:rgba(243,166,50,.12);--warn-bd:rgba(243,166,50,.45);--neg:#F2495C;--neg-bg:rgba(242,73,92,.11);--neg-bd:rgba(242,73,92,.45);--liq:#FF8A1F;--liq-bg:rgba(255,138,31,.16);--liq-bd:rgba(255,138,31,.55);--font:"Inter","SF Pro Display","Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -242,6 +242,33 @@ button.dmsg.ab .mc svg{transform:rotate(180deg)}
 .tabs.solo{justify-content:center}
 .tabs.solo button[data-m=po]{display:none}
 .tabs.solo button{flex:0 0 auto;width:min(68%,250px);cursor:default}
+.pila{background:#07090C;padding:12px 10px 16px;border-top:1px solid var(--line)}
+.pila>section{position:relative;margin-top:12px;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.pila>section:first-of-type{margin-top:0}
+.pila>section.sec{background:var(--panel);border-bottom:1px solid var(--line2)}
+.pila>section.disp{border-bottom:1px solid var(--line2)}
+.pila>section::before,.gcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc);z-index:3}
+#disp{--cc:#B3A8FF}#levs{--cc:#F3A632}#ents{--cc:#22C38A}.reglas{--cc:#4CB0FF}.guia-pila{--cc:#B3A8FF}
+.ch{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--cc);margin-bottom:11px}
+.pila .sh>span:first-child{color:var(--cc);display:inline-flex;align-items:center;gap:7px;font-weight:800}
+.pila .sh>span:first-child svg{flex:none}
+.reglas .tg{color:var(--cc)!important}
+.aj-pila .grp+.grp{margin-top:20px}
+.gh{display:flex;align-items:center;gap:10px;padding:0 4px 8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cc)}
+.gh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--cc),transparent);opacity:.45}
+.gcard{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.gcard .aj:last-child{border-bottom:0}
+.grp .ajh .em{color:var(--cc)}
+.gr1{--cc:#4CB0FF}.gr2{--cc:#22C38A}.gr3{--cc:#F3A632}.gr4{--cc:#F2697A}.gr5{--cc:#B3A8FF}
+.aj-pila .btns{padding:18px 0 0}
+.pila>section.reglas{border:0;background:none;margin-top:18px;padding:2px 6px 0}
+.pila>section.reglas::before{display:none}
+.escala{transition:opacity .2s,filter .2s}
+.escala.bloq{opacity:.35;filter:grayscale(1)}
+.escala input[type=range]:disabled{cursor:default}
+#eLock{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#e100{white-space:nowrap}
+.esp2{display:flex;justify-content:flex-end;margin-top:8px}
 .pos-g .pw{background:rgba(63,167,255,.12);box-shadow:inset 0 0 0 1px rgba(63,167,255,.5)}
 .pos-g .pw small{color:#8CCBFF}
 .pos-g .pw b{color:#4CB0FF}
@@ -296,7 +323,7 @@ button.dmsg.ab .mc svg{transform:rotate(180deg)}
 .escala input[type=range]{flex:1;min-width:0;accent-color:var(--acc);height:28px}
 .esb{width:40px;height:36px;flex:none;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);font-weight:800;font-size:13px;color:var(--text)}
 .esp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted)}
-.esp .btn:disabled{opacity:.45;cursor:default}
+.esp .btn:disabled,.esp2 .btn:disabled{opacity:.45;cursor:default}
 .subsw{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--panel2)}
 .subsw .ajt b{font-size:13.5px}
 .btn{height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);font-size:13px;font-weight:600;color:var(--muted)}
@@ -387,6 +414,7 @@ html,body{background:var(--panel)}
 </div>
 <div class="err" id="err"></div>
 </section>
+<div class="pila">
 <section class="disp" id="disp"></section>
 <section class="sec" id="levs"></section>
 <section class="sec" id="ents"></section>
@@ -414,8 +442,11 @@ html,body{background:var(--panel)}
 <div class="rl"><span class="tf">1H</span>→ 10 a 15 horas en desarrollarse.</div>
 </section>
 </div>
+</div>
 
 <div id="vAj" class="vista" hidden>
+<div class="pila aj-pila">
+<div class="grp gr1"><div class="gh">Cuenta</div><div class="gcard">
 <section class="aj">
 <div class="ajh"><span class="em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V5.8A1.8 1.8 0 0 0 17.2 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20h13a2.5 2.5 0 0 0 2.5-2.5V9.5A2.5 2.5 0 0 0 18.5 7H3.5"/><rect x="15" y="11.5" width="6" height="4" rx="1.5"/></svg></span><div class="ajt"><b>Saldo de Apalancamiento</b><small>Tu cuenta de futuros en USDT, tipo Bitunix</small></div><button class="inf" data-inf aria-label="Qué es esto" title="Qué es esto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7h.01"/></svg></button></div>
 <div class="ajd" hidden>La plata que tenés en tu cuenta de futuros, la que usás en la solapa <strong>Apalancamiento</strong> (Bitunix y exchanges parecidos). El saldo de Quantfury va aparte, en <strong>Poder de trading</strong>. Con este número la calculadora saca cuánto es cada % de capital y cuánto pesa cada pérdida. Con el ojito lo ocultás cuando hay gente al lado.</div>
@@ -426,6 +457,8 @@ html,body{background:var(--panel)}
 <div class="ajd" hidden>Algunos brokers, como Quantfury, no usan margen aislado ni tienen precio de liquidación por operación. Te dan un <strong>poder de trading</strong> fijo según tu saldo y en cada orden elegís cuántos dólares de ese poder usás. Vos solo cargás tu saldo: la calculadora saca tu poder de trading con los niveles de Quantfury, de <strong>1.000</strong> (con 50 de saldo) hasta <strong>1.000.000</strong> (con 50.000).<br><br>Si lo activás, arriba en la calculadora aparecen dos pestañas: <strong>Apalancamiento</strong>, para exchanges como Bitunix, y <strong>Poder de trading</strong>, para estos brokers. Cada solapa tiene su propia memoria: lo que cargás en una no cambia la otra.<br><br>Acá el <strong>multiplicador</strong> (x15, x20…) solo define cuánto poder usás: el 5% de tu saldo × 15. Como no hay liquidación que te frene, la calculadora te recomienda el multiplicador más alto que, si toca el stop loss, no te hace perder más que ese 5%. Sin comisiones: estos brokers cobran con el spread.</div>
 <div id="poF"><div class="f"><label>Saldo de Poder de trading</label><div class="inp"><input id="poSaldo" inputmode="decimal" autocomplete="off" placeholder="30.000"><span class="mask" id="poMask" hidden>••••••</span><span class="u">USD</span><button class="eye" data-eye aria-label="Mostrar u ocultar el saldo"></button></div></div><div class="ejemplo" id="poEj"></div></div>
 </section>
+</div></div>
+<div class="grp gr2"><div class="gh">Órdenes</div><div class="gcard">
 <section class="aj">
 <div class="ajh"><span class="em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><div class="ajt"><b>Tipo de orden</b><small>Cómo cargás la orden en el exchange</small></div><button class="inf" data-inf aria-label="Qué es esto" title="Qué es esto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7h.01"/></svg></button></div>
 <div class="ajd" hidden>Elegí el mismo modo que tenés en el exchange cuando cargás la orden, así los números que te doy los copiás y pegás tal cual. <strong>Por cantidad:</strong> cargás cuántas monedas comprás. <strong>Por costo:</strong> cargás el margen, la plata que sale de tu bolsillo; el exchange lo multiplica por el apalancamiento. <strong>Por valor:</strong> cargás el tamaño total de la posición (margen × apalancamiento).</div>
@@ -446,9 +479,13 @@ html,body{background:var(--panel)}
 <div class="wgrid" id="wgrid"></div>
 <div class="wsum" id="wsum"></div>
 </section>
+</div></div>
+<div class="grp gr3"><div class="gh">Apalancamientos</div><div class="gcard">
 <section class="aj" id="ajBTC"></section>
 <section class="aj" id="ajALT"></section>
 <section class="aj" id="ajACC"></section>
+</div></div>
+<div class="grp gr4"><div class="gh">Riesgo y objetivo</div><div class="gcard">
 <section class="aj">
 <div class="ajh"><span class="em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.4c0 4.6-3.2 8.1-7.5 9.6-4.3-1.5-7.5-5-7.5-9.6V6z"/><path d="M9 12h6"/></svg></span><div class="ajt"><b>Pérdida máxima por operación</b><small>Tope de pérdida para recomendar</small></div><button class="inf" data-inf aria-label="Qué es esto" title="Qué es esto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7h.01"/></svg></button><label class="sw"><input type="checkbox" id="limOn" aria-label="Activar pérdida máxima"><span></span></label></div>
 <div class="ajd" hidden>Activalo y poné lo máximo que estás dispuesto a perder en una operación, ya sea porque toca el stop loss o porque te liquidan. La calculadora solo te va a recomendar apalancamientos que no pasen ese monto, y marca con <strong>Límite</strong> los que lo pasan.</div>
@@ -459,15 +496,18 @@ html,body{background:var(--panel)}
 <div class="ajd" hidden>Activalo y en la calculadora aparece un cuadro verde para cargar el take profit (TP). Con el TP te muestro cuánto ganás si el precio llega a ese objetivo, al lado de cuánto perdés si toca el stop loss, en grande y en cada apalancamiento. Se calcula como si entraran todas las órdenes y ya descuenta comisiones.<br><br>La <strong>relación riesgo/beneficio</strong> compara lo que arriesgás hasta el SL con lo que podés ganar hasta el TP. Por ejemplo, 1:2 quiere decir que por cada 1 USDT que arriesgás podés ganar 2. Como referencia: menos de 1 es desfavorable, de 1 a 2 moderada, de 2 a 3 buena y de 3 para arriba muy buena.</div>
 <div class="subsw" id="rrF"><div class="ajt"><b>Relación riesgo/beneficio</b><small>Cuánto podés ganar por cada 1 que arriesgás</small></div><label class="sw"><input type="checkbox" id="rrOn" aria-label="Mostrar relación riesgo/beneficio"><span></span></label></div>
 </section>
+</div></div>
+<div class="grp gr5"><div class="gh">App</div><div class="gcard">
 <section class="aj">
 <div class="ajh"><span class="em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 1 0 2.5-6"/><path d="M3.6 4.4v4h4"/><path d="M12 7.6v4.8l3.2 2"/></svg></span><div class="ajt"><b>Memoria por activo</b><small>Recuerda cada activo en cada solapa</small></div><button class="inf" data-inf aria-label="Qué es esto" title="Qué es esto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7h.01"/></svg></button><label class="sw"><input type="checkbox" id="memOn" aria-label="Activar memoria por activo"><span></span></label></div>
 <div class="ajd" hidden>Con la memoria activada, la calculadora guarda por separado lo último que cargaste en <strong>BTC</strong>, en <strong>altcoins</strong> y en <strong>acciones</strong>, y aparte en cada solapa (<strong>Apalancamiento</strong> y <strong>Poder de trading</strong>): Long o Short, % de capital, rango, stop loss, take profit y el apalancamiento que tocaste. Al cambiar de uno a otro, o al volver a abrir la app, sigue como la dejaste. Si la desactivás, cada vez que cambiás de activo o abrís la app empezás con los campos vacíos. El botón <strong>Limpiar</strong> borra lo cargado cuando quieras.</div>
 </section>
 <section class="aj">
 <div class="ajh"><span class="em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19l4.6-12 4.6 12"/><path d="M4.2 14.8h5.8"/><path d="M14 19l3.4-8.6 3.4 8.6"/><path d="M15.2 16.2h4.4"/></svg></span><div class="ajt"><b>Tamaño de la letra</b><small>Agranda o achica toda la app</small></div><button class="inf" data-inf aria-label="Qué es esto" title="Qué es esto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7h.01"/></svg></button></div>
-<div class="ajd" hidden>Agranda o achica toda la app de forma pareja: letras, botones, íconos y cuadros, manteniendo las proporciones. Usá A− y A+ o mové la barra, y con <strong>Volver al tamaño normal</strong> la dejás como venía.</div>
-<div class="escala"><button class="esb" id="eMenos" aria-label="Achicar">A−</button><input type="range" id="eRange" min="80" max="130" step="5" aria-label="Tamaño de la letra"><button class="esb" id="eMas" aria-label="Agrandar" style="font-size:17px">A+</button></div>
-<div class="esp"><span id="eTxt"></span><button class="btn" id="e100">Volver al tamaño normal</button></div>
+<div class="ajd" hidden>Agranda o achica toda la app de forma pareja: letras, botones, íconos y cuadros, manteniendo las proporciones. Tocá <strong>Cambiar tamaño</strong>, mové la barra o usá A− y A+, y cuando te guste tocá <strong>Listo</strong>: la barra queda bloqueada y apagada para que no la muevas sin querer. Con <strong>Volver al tamaño normal</strong> la dejás como venía.</div>
+<div class="escala bloq" id="esc"><button class="esb" id="eMenos" aria-label="Achicar" disabled>A−</button><input type="range" id="eRange" min="80" max="130" step="5" aria-label="Tamaño de la letra" disabled><button class="esb" id="eMas" aria-label="Agrandar" style="font-size:17px" disabled>A+</button></div>
+<div class="esp"><span id="eTxt"></span><button class="btn" id="eLock"></button></div>
+<div class="esp2" id="e100f" hidden><button class="btn" id="e100">Volver al tamaño normal</button></div>
 </section>
 <section class="aj">
 <div class="ajh"><span class="em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><div class="ajt"><b>Avanzado</b><small>Comisiones y margen del exchange</small></div><button class="inf" data-inf aria-label="Qué es esto" title="Qué es esto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7h.01"/></svg></button><button class="inf" id="advT" aria-label="Mostrar opciones avanzadas" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
@@ -486,10 +526,13 @@ html,body{background:var(--panel)}
 <div class="f"><label>Acciones</label><div class="inp"><input id="aMmrACC" inputmode="decimal"><span class="u">%</span></div></div>
 </div></div>
 </section>
+</div></div>
 <div class="btns"><button class="btn" id="bReset">Volver a valores de fábrica</button><a class="btn pri" href="#calculadora" style="display:grid;place-items:center;text-decoration:none">Listo, a calcular</a></div>
+</div>
 </div>
 
 <div id="vGuia" class="vista" hidden>
+<div class="pila guia-pila">
 <section class="sec">
 <div class="sh"><span>Cómo se usa, paso a paso</span></div>
 <div class="gp"><span class="n">1</span><div><b>Configurala una vez</b><p>Entrá a <strong>Ajustes</strong> (abajo) y cargá tu saldo, el tipo de orden que usás en el exchange, tus <strong>% de capital</strong>, tus entradas parciales y tus apalancamientos. Si operás en un broker tipo Quantfury, cargá también tu <strong>saldo de Poder de trading</strong>. Si querés, activá una <strong>pérdida máxima</strong>.</p></div></div>
@@ -550,9 +593,10 @@ html,body{background:var(--panel)}
 </section>
 <div class="btns" style="justify-content:flex-end"><a class="btn pri" href="#calculadora" style="display:grid;place-items:center;text-decoration:none">Empezar a usarla</a></div>
 </div>
+</div>
 </main>
 
-<footer class="ft"><div class="fl"><svg width="18" height="18" viewBox="96 52 320 412" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgF" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auF)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inF)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg><span>Creado por</span><button class="fn" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button></div><small>Tocá mi nombre para ver mis redes · Calculadora de Operativa v2.0</small></footer>
+<footer class="ft"><div class="fl"><svg width="18" height="18" viewBox="96 52 320 412" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgF" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auF)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inF)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg><span>Creado por</span><button class="fn" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button></div><small>Tocá mi nombre para ver mis redes · Calculadora de Operativa v2.1</small></footer>
 </div>
 
 <nav class="nav" aria-label="Secciones">
@@ -850,9 +894,9 @@ let slm="";
 if(!PO){const bOf=md=>{if(!listo)return null;for(let i=mios.length-1;i>=0;i--)if(sirve(calc(mios[i],E,md)))return mios[i];for(let k=mios[0]-1;k>=1;k--)if(sirve(calc(k,E,md)))return k;return null};
 const b1=bOf("orden"),b2=bOf("pos");
 slm=`<div class="slm"><button data-m="orden" class="${S.slModo!=="pos"?"on":""}"><small>SL en cada orden</small><b class="num">${b1?"x"+b1:"—"}</b></button><button data-m="pos" class="${S.slModo==="pos"?"on":""}"><small>SL a la posición</small><b class="num">${b2?"x"+b2:"—"}</b></button></div>`}
-$("disp").innerHTML=slm+d;
+$("disp").innerHTML=`<div class="ch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 17.5a8.6 8.6 0 1 1 14.8 0"/><path d="M12 13.5l4.2-4.6"/><circle cx="12" cy="13.6" r="1.5"/></svg><span>Recomendación</span></div>`+slm+d;
 const prev=$("tiles")?$("tiles").scrollLeft:0;
-let lv=`<div class="sh"><span>Tus ${PO?"multiplicadores":"apalancamientos"} · ${NOM[S.activo]}</span><span class="mut">${mios.length>4?mios.length+" · deslizá "+IC.arr:"tocá uno para verlo"}</span></div><div class="strip"><div class="tiles" id="tiles">`;
+let lv=`<div class="sh"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M10 20V9M15 20v-8M20 20V4"/></svg>Tus ${PO?"multiplicadores":"apalancamientos"} · ${NOM[S.activo]}</span><span class="mut">${mios.length>4?mios.length+" · deslizá "+IC.arr:"tocá uno para verlo"}</span></div><div class="strip"><div class="tiles" id="tiles">`;
 if(listo)filas.forEach(f=>{const e=estado(f,best,mios);lv+=`<button class="lt ${e[0]}${f.L===r.L?" sel":""}" data-l="${f.L}"><b class="num">x${f.L}</b><span class="s">${e[1]}</span><span class="l num">−${fU(f.perdida)}</span><span class="q num">${f.tam?`margen ${fU(f.M)}`:`queda ${fU(f.queda)}`}</span>${f.ganancia!=null?`<span class="g num">+${fU(f.ganancia)}</span>`:""}</button>`});
 else mios.forEach(L=>{lv+=`<button class="lt" disabled><b class="num" style="color:var(--muted)">x${L}</b><span class="s" style="color:var(--dim)">—</span><span class="l" style="color:var(--dim)">—</span></button>`});
 lv+=`</div></div>`;
@@ -862,7 +906,7 @@ const sel=tl.querySelector(".lt.sel");if(sel&&!tiraTocada){tl.scrollLeft=sel.off
 tiraTocada=false;
 const tipoTxt=PO?"Valor · USD":{costo:"Por costo · USDT",valor:"Por valor · USDT",cantidad:"Por cantidad · "+({BTC:"BTC",ALT:"monedas",ACC:"acciones"}[S.activo])}[S.tipo];
 const TIPO=PO?"valor":S.tipo;
-let en=`<div class="sh"><span>Qué poner en cada orden</span><span class="pill">${tipoTxt}</span></div>`;
+let en=`<div class="sh"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Qué poner en cada orden</span><span class="pill">${tipoTxt}</span></div>`;
 if(!wOk){en+=`<div class="dmsg bad">Los % de las entradas suman ${nf(sumaW(),0,2)}%. Tienen que sumar 100%: corregilos en Ajustes.</div>`}
 else{const t=sumaW();let tot=0;
 const Mef=r&&r.tam?r.M:M,pcEf=SAL()>0?Mef/SAL()*100:S.pct;
@@ -952,9 +996,11 @@ sec.addEventListener("change",e=>{const s=e.target;if(s.id==="accOn"){S.accOn=s.
 });
 document.addEventListener("click",e=>{const b=e.target.closest("[data-inf]");if(!b)return;const sec=b.closest(".aj"),d=sec&&sec.querySelector(".ajd");if(!d)return;d.hidden=!d.hidden;b.classList.toggle("on",!d.hidden);const id=sec.id.replace("aj","");if(id==="BTC"||id==="ALT"||id==="ACC")infAb[id]=!d.hidden});
 $("advT").addEventListener("click",()=>{const b=$("advB");b.hidden=!b.hidden;$("advT").classList.toggle("on",!b.hidden);$("advT").setAttribute("aria-expanded",String(!b.hidden))});
-function pintarEscala(){const v=escala();$("eRange").value=v;$("eTxt").textContent=v+" %";$("e100").disabled=v===100}
+let escLock=true;
+function pintarEscala(){const v=escala();$("eRange").value=v;$("eTxt").textContent=v+" %";$("e100").disabled=v===100;$("esc").classList.toggle("bloq",escLock);["eRange","eMenos","eMas"].forEach(i=>$(i).disabled=escLock);$("e100f").hidden=escLock;$("eLock").innerHTML=escLock?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Cambiar tamaño':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Listo';$("eLock").classList.toggle("pri",!escLock)}
 const ponerEscala=v=>{S.escala=Math.min(130,Math.max(80,Math.round(v/5)*5));guardar();aplicarEscala();pintarEscala()};
 $("eRange").addEventListener("input",e=>ponerEscala(+e.target.value));
+$("eLock").onclick=()=>{escLock=!escLock;pintarEscala()};
 $("eMenos").onclick=()=>ponerEscala(escala()-5);$("eMas").onclick=()=>ponerEscala(escala()+5);$("e100").onclick=()=>ponerEscala(100);
 $("memOn").addEventListener("change",e=>{S.memOn=e.target.checked;if(!S.memOn)Object.values(S.ops).forEach(o=>{if(o){o.p1=o.p2=o.sl=o.tp=null;o.selL=null}});guardar()});
 $("tpOn").addEventListener("change",e=>{S.tpOn=e.target.checked;guardar();$("rrF").hidden=!S.tpOn});
@@ -977,7 +1023,7 @@ $("vCalc").hidden=v!=="calculadora";$("vAj").hidden=v!=="ajustes";$("vGuia").hid
 document.querySelectorAll(".nav a").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
 $("hT").textContent={calculadora:"Operativa",ajustes:"Ajustes",guia:"Guía"}[v];
 $("hSaldo").hidden=v!=="calculadora";$("hSub").hidden=v==="calculadora";$("hSub").textContent={calculadora:"",ajustes:"Configurá la calculadora a tu manera",guia:"Cómo se usa la app"}[v];
-if(v==="ajustes")pintarAj();
+if(v==="ajustes"){escLock=true;pintarAj()}
 if(v==="calculadora"){marcar();render()}
 window.scrollTo(0,0);
 }
