@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Operativa">
 <meta name="application-name" content="Operativa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cdefs%3E%3CradialGradient id=%22bgV%22 cx=%2250%25%22 cy=%2242%25%22 r=%2270%25%22%3E%3Cstop offset=%220%22 stop-color=%22%231A2130%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0E11%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22auV%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBE7A1%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23E2B54E%22/%3E%3Cstop offset=%22.62%22 stop-color=%22%23A97A25%22/%3E%3Cstop offset=%221%22 stop-color=%22%23F0CF75%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22grV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233FE0A0%22/%3E%3Cstop offset=%221%22 stop-color=%22%230FA06A%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22inV%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23151B26%22/%3E%3Cstop offset=%221%22 stop-color=%22%230B0F15%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 fill=%22url(%23bgV)%22/%3E%3Cg transform=%22translate(256 258) scale(1.0) translate(-256 -258)%22%3E%3Cpath d=%22M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z%22 fill=%22url(%23auV)%22/%3E%3Cpath d=%22M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z%22 fill=%22url(%23inV)%22/%3E%3Cpolyline points=%22178,296 224,250 260,276 328,200%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%22290,196 332,196 332,238%22 fill=%22none%22 stroke=%22url(%23grV)%22 stroke-width=%2226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cline x1=%22198%22 y1=%22346%22 x2=%22314%22 y2=%22346%22 stroke=%22%23F6465D%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-dasharray=%2224 16%22/%3E%3C/g%3E%3C/svg%3E">
-<title>Calculadora de Operativa v1.9 [RonHack14]®</title>
+<title>Calculadora de Operativa v2.0 [RonHack14]®</title>
 <style>
 :root{--bg:#06080B;--panel:#0E1218;--panel2:#151B24;--lcd:#0A0E14;--line:#1F2731;--line2:#2A3340;--text:#E7ECF2;--muted:#8792A2;--dim:#5D6878;--acc:#8B7BFF;--acc-soft:#B3A8FF;--acc-bg:rgba(139,123,255,.14);--acc-bd:rgba(139,123,255,.5);--pos:#22C38A;--pos-bg:rgba(34,195,138,.12);--pos-bd:rgba(34,195,138,.45);--warn:#F3A632;--warn-bg:rgba(243,166,50,.12);--warn-bd:rgba(243,166,50,.45);--neg:#F2495C;--neg-bg:rgba(242,73,92,.11);--neg-bd:rgba(242,73,92,.45);--liq:#FF8A1F;--liq-bg:rgba(255,138,31,.16);--liq-bd:rgba(255,138,31,.55);--font:"Inter","SF Pro Display","Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -434,7 +434,7 @@ html,body{background:var(--panel)}
 </section>
 <section class="aj">
 <div class="ajh"><span class="em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-7 7"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/></svg></span><div class="ajt"><b>% de capital por operación</b><small>El margen que ponés en cada operación</small></div><button class="inf" data-inf aria-label="Qué es esto" title="Qué es esto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.7h.01"/></svg></button></div>
-<div class="ajd" hidden>Es la parte de tu saldo que ponés como <strong>margen</strong> en una operación: la plata que realmente arriesgás. Si usás <strong>Por costo</strong>, es justo lo que vas a cargar entre todas las entradas. Los % que agregues acá aparecen como botones arriba en la calculadora, para elegir de un toque el que pide la señal.</div>
+<div class="ajd" hidden>Es la parte de tu saldo que ponés como <strong>margen</strong> en una operación: la plata que realmente arriesgás. Si usás <strong>Por costo</strong>, es justo lo que vas a cargar entre todas las entradas. Los % que agregues acá aparecen como botones arriba en la calculadora, para elegir de un toque el que pide la señal. Si elegís <strong>SL en cada orden</strong>, la calculadora te sube el margen sola para que pierdas lo mismo que con SL a la posición, y te dice cuánto poner en cada orden.</div>
 <div class="mis" id="mPct"></div>
 <div class="g2" style="grid-template-columns:110px auto;justify-content:start"><div class="inp"><input id="addPct" inputmode="decimal" placeholder="ej: 3" autocomplete="off"><span class="u">%</span></div><button class="btn" id="bAddPct">+ Agregar</button></div>
 <div class="ejemplo" id="pctEj"></div>
@@ -497,7 +497,7 @@ html,body{background:var(--panel)}
 <div class="gp"><span class="n">3</span><div><b>Mirá qué apalancamiento usar</b><p>Arriba tenés el recomendado (en Poder de trading se llama <strong>multiplicador</strong>). Deslizá la fila de apalancamientos de costado para ver todos: <strong>Mejor</strong> es el más alto que respeta tu stop loss. Tocá cualquiera para ver cuánto perdés y por qué conviene o no.</p></div></div>
 <div class="gp"><span class="n">4</span><div><b>Prepará el exchange</b><p>Modo <strong>aislado</strong>, el apalancamiento elegido y el tipo de orden que pusiste en Ajustes. En Poder de trading no hay aislado ni apalancamiento para elegir: cargás directo el valor en USD de cada orden.</p></div></div>
 <div class="gp"><span class="n">5</span><div><b>Cargá cada entrada</b><p>En <strong>Qué poner en cada orden</strong> tenés el importe exacto de cada entrada. Tocalo y se copia. El precio de cada orden lo elegís vos mirando las velas.</p></div></div>
-<div class="gp"><span class="n">6</span><div><b>Poné el stop loss y controlá</b><p>Arriba del apalancamiento tenés dos recomendaciones. <strong>SL en cada orden:</strong> le ponés el stop loss a cada orden desde el principio; el exchange revisa cada orden por separado, por eso da menos apalancamiento, y la tarjeta te muestra la liquidación de la entrada más exigente, el mismo número que te muestra el exchange. <strong>SL a la posición:</strong> cargás las órdenes sin stop y se lo ponés a la posición cuando el exchange te lo acepta; la calculadora te dice desde qué entrada, y hasta ese momento estás sin stop. Tocá la que quieras ver. En Poder de trading no hay liquidación por operación: el stop loss es tu única protección, ponelo siempre.</p></div></div>
+<div class="gp"><span class="n">6</span><div><b>Poné el stop loss y controlá</b><p>Arriba del apalancamiento tenés dos recomendaciones. <strong>SL en cada orden:</strong> le ponés el stop loss a cada orden desde el principio; el exchange revisa cada orden por separado, por eso da menos apalancamiento; la calculadora te sube el margen sola para que pierdas lo mismo que con SL a la posición y te dice cuánto poner en cada orden. La tarjeta te muestra la liquidación de la entrada más exigente, el mismo número que te muestra el exchange. <strong>SL a la posición:</strong> cargás las órdenes sin stop y se lo ponés a la posición cuando el exchange te lo acepta; la calculadora te dice desde qué entrada, y hasta ese momento estás sin stop. Tocá la que quieras ver. En Poder de trading no hay liquidación por operación: el stop loss es tu única protección, ponelo siempre.</p></div></div>
 </section>
 <section class="sec">
 <div class="sh"><span>Qué significa cada cosa</span></div>
@@ -552,7 +552,7 @@ html,body{background:var(--panel)}
 </div>
 </main>
 
-<footer class="ft"><div class="fl"><svg width="18" height="18" viewBox="96 52 320 412" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgF" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auF)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inF)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg><span>Creado por</span><button class="fn" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button></div><small>Tocá mi nombre para ver mis redes · Calculadora de Operativa v1.9</small></footer>
+<footer class="ft"><div class="fl"><svg width="18" height="18" viewBox="96 52 320 412" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bgF" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#1A2130"/><stop offset="1" stop-color="#0B0E11"/></radialGradient><linearGradient id="auF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A1"/><stop offset=".35" stop-color="#E2B54E"/><stop offset=".62" stop-color="#A97A25"/><stop offset="1" stop-color="#F0CF75"/></linearGradient><linearGradient id="grF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0A0"/><stop offset="1" stop-color="#0FA06A"/></linearGradient><linearGradient id="inF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B26"/><stop offset="1" stop-color="#0B0F15"/></linearGradient></defs><g transform="translate(256 258) scale(1.0) translate(-256 -258)"><path d="M256 60 C302 90 354 102 408 106 L408 238 C408 340 342 414 256 456 C170 414 104 340 104 238 L104 106 C158 102 210 90 256 60 Z" fill="url(#auF)"/><path d="M256 104 C292 127 333 137 374 140 L374 240 C374 320 323 379 256 414 C189 379 138 320 138 240 L138 140 C179 137 220 127 256 104 Z" fill="url(#inF)"/><polyline points="178,296 224,250 260,276 328,200" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline points="290,196 332,196 332,238" fill="none" stroke="url(#grF)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="346" x2="314" y2="346" stroke="#F6465D" stroke-width="14" stroke-linecap="round" stroke-dasharray="24 16"/></g></svg><span>Creado por</span><button class="fn" data-redes aria-label="Ver las redes de RonHack14">[RonHack14]<sup>®</sup></button></div><small>Tocá mi nombre para ver mis redes · Calculadora de Operativa v2.0</small></footer>
 </div>
 
 <nav class="nav" aria-label="Secciones">
@@ -696,11 +696,11 @@ return r;
 function calc(L,E,md){
 if(esPO())return calcPO(L,E);
 if((md||S.slModo)==="pos")return calcPos(L,E);
-const long=S.dir==="LONG",M=S.saldo*S.pct/100,mm=(S.mmrA[S.activo]??1)/100;
+const long=S.dir==="LONG",M=tamObj?tamObj/L:S.saldo*S.pct/100,mm=(S.mmrA[S.activo]??1)/100;
 const lq=p=>long?p*(1-1/L+mm):p*(1+1/L-mm);
 let N=0,Q=0;E.forEach(e=>{const m=M*e.w;N+=m*L;Q+=m*L/e.p});
 const avg=N/Q,liqs=E.map(e=>lq(e.p)),liq=long?Math.max(...liqs):Math.min(...liqs);
-const r={L,M,N,Q,avg,liq,liqs,peor:liqs.indexOf(liq)+1,fallo:null};
+const r={L,M,N,Q,avg,liq,liqs,peor:liqs.indexOf(liq)+1,fallo:null,tam:!!tamObj};
 r.malas=liqs.map((v,i)=>(long?v>=S.sl:v<=S.sl)?i+1:0).filter(Boolean);
 if(r.malas.length)r.fallo={tipo:"sl",margen:M,N};
 r.colchon=long?(S.sl-liq)/S.sl:(liq-S.sl)/S.sl;
@@ -730,7 +730,7 @@ if(r.estado==="tight")return["tight",IC.exc+"Justo","b-tight",IC.exc+"Arriesgado
 if(r.L===best)return["best",IC.star+"Mejor","b-best",IC.star+"Mejor opción"];
 return["ok",IC.chk+"Seguro","b-ok",IC.chk+"Seguro"];
 }
-let msgAb=false;
+let msgAb=false,tamObj=null,posBestL=null;
 function corto(r,best,mios,sinLimite){const x="x"+r.L;
 if(sinLimite)return "Con tu pérdida máxima ninguno sirve.";
 if(r.po){const pc=nf(S.pct,0,2)+"%";
@@ -744,8 +744,8 @@ if(!mios.includes(r.L))return `Ninguno de tus apalancamientos sirve. Máximo: ${
 if(r.estado==="bad"){if(r.pos)return r.fallo.tipo==="orden"?`${x}: te liquidan antes de la entrada ${r.fallo.orden}.`:`${x}: te liquidan antes del SL.`;return `${x}: la entrada ${r.malas[0]} liquida antes del SL.`}
 if(r.over)return `${x} pasa tu pérdida máxima.`;
 if(r.estado==="tight")return `${x} es arriesgado: liquidación pegada al SL.`;
-if(r.L===best)return r.pos?(r.desde>1?`${x}: poné el SL cuando entre la entrada ${r.desde}.`:`${x}: SL desde la primera orden.`):`${x}: ninguna orden se liquida antes del SL.`;
-return `${x} también sirve, con menos riesgo.`}
+if(r.L===best)return r.pos?(r.desde>1?`${x}: poné el SL cuando entre la entrada ${r.desde}.`:`${x}: SL desde la primera orden.`):(r.tam?`${x}: poné ${fU(r.M)} de margen.`:`${x}: ninguna orden se liquida antes del SL.`);
+return r.tam?`${x} también sirve: margen ${fU(r.M)}.`:`${x} también sirve, con menos riesgo.`}
 function porque(r,best,mios,sinLimite){
 const long=S.dir==="LONG",lado=long?"debajo":"arriba",lim=S.lim.on?` y no pasa tu pérdida máxima (${fU(S.lim.monto)})`:"";
 if(r.po){const pc=nf(S.pct,0,2)+"%",limP=S.lim.on?` ni tu pérdida máxima (${fU(S.lim.monto)})`:"";
@@ -769,8 +769,8 @@ if(!mios.includes(r.L))return["warn",`Ninguno de tus apalancamientos respeta est
 if(r.estado==="bad")return["bad",`x${r.L} no conviene: ${r.malas.length>1?`las entradas ${r.malas.join(" y ")} se liquidan`:`la entrada ${r.malas[0]} se liquida`} antes de tu SL (${fP(S.sl)}); la ${r.peor} en ≈ ${fP(r.liq)}. El exchange no te deja ponerles ese stop loss y podés perder todo el margen.`];
 if(r.over)return["warn",`x${r.L} pasa tu pérdida máxima: perdés ${fU(r.perdida)} USDT y tu límite es ${fU(S.lim.monto)}.`];
 if(r.estado==="tight")return["warn",`x${r.L} es arriesgado: la entrada ${r.peor} se liquida en ≈ ${fP(r.liq)}, pegado al SL. Una mecha te puede liquidar.`];
-if(r.L===best)return["ok",`x${r.L} es el más alto de tus apalancamientos que respeta el SL${lim}: ninguna entrada se liquida antes de ${fP(S.sl)}. La más exigente es la ${r.peor}, en ≈ ${fP(r.liq)}.`];
-return["ok",`x${r.L} también sirve: perdés menos que con x${best||r.L}, pero también ganás menos.`];
+if(r.L===best)return["ok",`x${r.L} es el más alto de tus apalancamientos que respeta el SL${lim}: ninguna entrada se liquida antes de ${fP(S.sl)}. La más exigente es la ${r.peor}, en ≈ ${fP(r.liq)}.${r.tam?` Para perder lo mismo que con x${posBestL} y el SL a la posición, poné ${fU(r.M)} de margen (${nf(r.M/S.saldo*100,0,2)}% de tu saldo), repartido en las órdenes de abajo.`:""}`];
+return["ok",r.tam?`x${r.L} también sirve: perdés lo mismo, pero necesitás ${fU(r.M)} de margen.`:`x${r.L} también sirve: perdés menos que con x${best||r.L}, pero también ganás menos.`];
 }
 
 function pintarOjo(){
@@ -790,7 +790,7 @@ $("pct").innerHTML=`<span class="lbl">Capital</span>`+(ps.length?ps.map(v=>`<but
 function pintarCampos(){$("p1").value=campo(S.p1);$("p2").value=campo(S.p2);$("sl").value=campo(S.sl);$("tp").value=campo(S.tp);marcar()}
 
 function render(){
-PD=calcPD();pintarOjo();
+PD=calcPD();pintarOjo();tamObj=null;posBestL=null;
 const E=entradas(),long=S.dir==="LONG",M=SAL()*S.pct/100,PO=esPO(),UU=U(),pc=nf(S.pct,0,2)+"%";
 const wOk=Math.abs(sumaW()-100)<0.01;
 const mios=levsDe(S.activo);
@@ -808,6 +808,9 @@ $("err").textContent=err;
 const listo=E&&S.sl>0&&!(err&&!$("btp").classList.contains("bad"))&&wOk&&mios.length&&SAL()>0&&S.pct>0;
 let r=null,best=null,extra=null,filas=[],sinLimite=false;
 if(listo){
+if(!PO&&S.slModo!=="pos"){let pb=null;for(let i=mios.length-1;i>=0;i--)if(sirve(calc(mios[i],E,"pos"))){pb=mios[i];break}
+if(pb===null)for(let k=mios[0]-1;k>=1;k--)if(sirve(calc(k,E,"pos"))){pb=k;break}
+if(pb){posBestL=pb;tamObj=M*pb}}
 filas=mios.map(L=>calc(L,E));
 for(let i=filas.length-1;i>=0;i--)if(sirve(filas[i])){best=filas[i].L;break}
 if(best===null){for(let L=mios[0]-1;L>=1;L--){const t=calc(L,E);if(sirve(t)){extra=t;break}}}
@@ -833,7 +836,7 @@ d=`<div class="dt"><span>${PO?"Multiplicador":"Apalancamiento"}</span><span>${r.
 <div class="dm"><div class="dl"><b class="num"><small>x</small>${r.L}</b><div><span class="badge ${e[2]}">${e[3]}</span></div></div><div class="dp"><b class="num">−${fU(r.perdida)}</b><span class="num">${UU} · ${fPc(r.pPct)} del saldo</span><span class="qd num">Queda del ${PO?pc:"margen"} <b>${fU(r.queda)}</b> · ${nf(r.quedaPct*100,0,1)}%</span>${limTxt}</div></div>${resBox(r,long)}
 ${PO?`<div class="pos"><div class="pos-h"><span class="sym">${sym}</span><span class="tag ${long?"long":"short"}">${long?"Long":"Short"}</span><span class="tag">Sin liquidación</span><span class="tag">x${r.L}</span><span class="est">estimado</span></div>
 <div class="pos-g"><div><small>Poder a usar (USD)</small><b class="num">${fU(r.N)}</b></div><div><small>Capital ${pc} (USD)</small><b class="num">${fU(r.M)}</b></div><div><small>Precio de entrada ≈</small><b class="num">${fP(r.avg)}</b></div><div class="pw${r.sinPoder?" no":""}"><small>Usás de tu poder</small><b class="num">${fPc(r.uso)}</b></div></div></div>`:`<div class="pos"><div class="pos-h"><span class="sym">${sym}</span><span class="tag ${long?"long":"short"}">${long?"Long":"Short"}</span><span class="tag">Aislado</span><span class="tag">${r.L}x</span><span class="est">estimado</span></div>
-<div class="pos-g"><div><small>Tamaño (USDT)</small><b class="num">${fU(r.M*r.L)}</b></div><div><small>Margen (USDT)</small><b class="num">${fU(r.M)}</b></div><div><small>Precio de entrada ≈</small><b class="num">${fP(r.avg)}</b></div><div class="liq"><small>${r.pos?"Liq. posición ≈":"Liq. entrada "+r.peor+" ≈"}</small><b class="num">${fP(r.liq)}</b></div></div></div>`}
+<div class="pos-g"><div><small>Tamaño (USDT)</small><b class="num">${fU(r.M*r.L)}</b></div><div><small>Margen (USDT)${r.tam?` · ${nf(r.M/S.saldo*100,0,2)}%`:""}</small><b class="num">${fU(r.M)}</b></div><div><small>Precio de entrada ≈</small><b class="num">${fP(r.avg)}</b></div><div class="liq"><small>${r.pos?"Liq. posición ≈":"Liq. entrada "+r.peor+" ≈"}</small><b class="num">${fP(r.liq)}</b></div></div></div>`}
 <button class="dmsg ${p[0]}${msgAb?" ab":""}" id="dmsg" aria-expanded="${msgAb}"><span class="mt"><span class="ms">${corto(r,best,mios,sinLimite)}</span><span class="ml">${p[1]}</span></span><span class="mc">${msgAb?"Menos":"Ver más"}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>`}
 else{let m="Cargá el rango de entrada y el stop loss.";
 if(err)m="Corregí el stop loss para calcular.";else if(!wOk)m=`Los % de las entradas suman ${nf(sumaW(),0,2)}% y tienen que sumar 100%. Corregilos en Ajustes.`;else if(!mios.length)m="Elegí tus apalancamientos en Ajustes.";
@@ -850,7 +853,7 @@ slm=`<div class="slm"><button data-m="orden" class="${S.slModo!=="pos"?"on":""}"
 $("disp").innerHTML=slm+d;
 const prev=$("tiles")?$("tiles").scrollLeft:0;
 let lv=`<div class="sh"><span>Tus ${PO?"multiplicadores":"apalancamientos"} · ${NOM[S.activo]}</span><span class="mut">${mios.length>4?mios.length+" · deslizá "+IC.arr:"tocá uno para verlo"}</span></div><div class="strip"><div class="tiles" id="tiles">`;
-if(listo)filas.forEach(f=>{const e=estado(f,best,mios);lv+=`<button class="lt ${e[0]}${f.L===r.L?" sel":""}" data-l="${f.L}"><b class="num">x${f.L}</b><span class="s">${e[1]}</span><span class="l num">−${fU(f.perdida)}</span><span class="q num">queda ${fU(f.queda)}</span>${f.ganancia!=null?`<span class="g num">+${fU(f.ganancia)}</span>`:""}</button>`});
+if(listo)filas.forEach(f=>{const e=estado(f,best,mios);lv+=`<button class="lt ${e[0]}${f.L===r.L?" sel":""}" data-l="${f.L}"><b class="num">x${f.L}</b><span class="s">${e[1]}</span><span class="l num">−${fU(f.perdida)}</span><span class="q num">${f.tam?`margen ${fU(f.M)}`:`queda ${fU(f.queda)}`}</span>${f.ganancia!=null?`<span class="g num">+${fU(f.ganancia)}</span>`:""}</button>`});
 else mios.forEach(L=>{lv+=`<button class="lt" disabled><b class="num" style="color:var(--muted)">x${L}</b><span class="s" style="color:var(--dim)">—</span><span class="l" style="color:var(--dim)">—</span></button>`});
 lv+=`</div></div>`;
 $("levs").innerHTML=lv;
@@ -862,12 +865,13 @@ const TIPO=PO?"valor":S.tipo;
 let en=`<div class="sh"><span>Qué poner en cada orden</span><span class="pill">${tipoTxt}</span></div>`;
 if(!wOk){en+=`<div class="dmsg bad">Los % de las entradas suman ${nf(sumaW(),0,2)}%. Tienen que sumar 100%: corregilos en Ajustes.</div>`}
 else{const t=sumaW();let tot=0;
-S.w.forEach((x,i)=>{const m=M*x/t;let v=null,u=UU,ap="";
+const Mef=r&&r.tam?r.M:M,pcEf=SAL()>0?Mef/SAL()*100:S.pct;
+S.w.forEach((x,i)=>{const m=Mef*x/t;let v=null,u=UU,ap="";
 if(TIPO==="costo")v=m;
 else if(r){if(TIPO==="valor")v=m*r.L;else{v=m*r.L/E[i].p;u={BTC:"BTC",ALT:"mon.",ACC:"acc."}[S.activo];ap="≈ "}}
 if(v!=null)tot+=v;
-en+=`<div class="er"><span class="en">${i+1}</span><div class="ed"><b>Entrada ${i+1}</b><span class="num">${nf(x,0,2)}% · ${nf(S.pct*x/t,0,2)}% del capital</span></div><div class="ea num${v==null?" na":""}">${v==null?"—":`<span class="cp" data-c="${TIPO==="cantidad"?String(+v.toPrecision(6)):crudo(v)}">${ap}${TIPO==="cantidad"?fQ(v):fU(v)}</span><small>${u}</small>`}</div></div>`});
-en+=`<div class="tot"><span></span><div class="ed"><b>Total</b><span class="num">${nf(S.pct,0,2)}% del capital</span></div><div class="ea num${TIPO!=="costo"&&!r?" na":""}">${TIPO!=="costo"&&!r?"—":(TIPO==="cantidad"?"≈ "+fQ(tot):fU(tot))+`<small>${TIPO==="cantidad"?({BTC:"BTC",ALT:"mon.",ACC:"acc."}[S.activo]):UU}</small>`}</div></div>`;
+en+=`<div class="er"><span class="en">${i+1}</span><div class="ed"><b>Entrada ${i+1}</b><span class="num">${nf(x,0,2)}% · ${nf(pcEf*x/t,0,2)}% del capital</span></div><div class="ea num${v==null?" na":""}">${v==null?"—":`<span class="cp" data-c="${TIPO==="cantidad"?String(+v.toPrecision(6)):crudo(v)}">${ap}${TIPO==="cantidad"?fQ(v):fU(v)}</span><small>${u}</small>`}</div></div>`});
+en+=`<div class="tot"><span></span><div class="ed"><b>Total</b><span class="num">${nf(pcEf,0,2)}% del capital</span></div><div class="ea num${TIPO!=="costo"&&!r?" na":""}">${TIPO!=="costo"&&!r?"—":(TIPO==="cantidad"?"≈ "+fQ(tot):fU(tot))+`<small>${TIPO==="cantidad"?({BTC:"BTC",ALT:"mon.",ACC:"acc."}[S.activo]):UU}</small>`}</div></div>`;
 en+=PO?`<div class="nota">Es lo que asignás de tu poder de trading en cada orden y depende del multiplicador elegido arriba. Tocá un importe para copiarlo. Los precios los elegís vos: para estimar el promedio tomo las entradas repartidas parejo en el rango.</div>`:`<div class="nota">${S.tipo==="costo"?"Tocá un importe para copiarlo. ":S.tipo==="valor"?"El valor depende del apalancamiento elegido arriba. ":"La cantidad es aproximada: depende del precio que elijas para cada orden. "}Los precios los elegís vos: para estimar el promedio y la liquidación tomo las entradas repartidas parejo en el rango.</div>`}
 $("ents").innerHTML=en;
 }
