@@ -1,7 +1,7 @@
 {
   "name": "Calculadora de Operativa [RonHack14]®",
   "short_name": "Operativa",
-  "description": "Calculadora de operativas de futuros: apalancamiento, entradas promedio y pérdida en el stop loss.",
+  "description": "Calculadora de operativas de futuros: apalancamiento, entradas parciales y pérdida en el stop loss.",
   "lang": "es",
   "start_url": "./index.html",
   "scope": "./",
